@@ -293,3 +293,10 @@ body{font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:
 @media(prefers-reduced-motion:reduce){
  .crane-boom,.crane-hook,.wardrobe-left,.wardrobe-right,.box-flap-back,.box-flap-left,.box-flap-right,.box-flap-front{animation:none!important}
 }
+
+
+/* Product photographs extracted from the company presentation */
+.material-photo{margin:18px 0 20px;display:flex;align-items:center;justify-content:flex-start}
+.material-photo img{display:block;width:148px;height:auto;max-width:42vw;aspect-ratio:120/103;object-fit:contain;padding:5px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#f4f4f2;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+@media(max-width:600px){.material-photo{margin:14px 0 16px}.material-photo img{width:132px}}
+@media(prefers-reduced-motion:reduce){.material-photo img{scroll-behavior:auto}}
