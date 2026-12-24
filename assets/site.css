@@ -300,3 +300,76 @@ body{font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:
 .material-photo img{display:block;width:min(100%,527px);height:auto;max-width:90vw;max-height:332px;aspect-ratio:120/103;object-fit:cover;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
 @media(max-width:600px){.material-photo{margin:0 auto 26px}.material-photo img{width:min(100%,391px);max-width:90vw;max-height:255px}}
 
+
+/* User-selectable appearance: light, dark, or follow system */
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+.theme-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--paper);flex:none}
+.theme-switch button{width:29px;height:29px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:var(--muted);font:600 17px/1 Arial,sans-serif;cursor:pointer;transition:background .2s ease,color .2s ease}
+.theme-switch button:hover{color:var(--accent)}
+.theme-switch button[aria-pressed="true"]{background:var(--accent);color:#171717;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+:root[data-theme="light"] body{background:#fff;color:#242424}
+:root[data-theme="light"] .site-header{background:rgba(255,255,255,.96);border-bottom-color:#e1e1e1}
+:root[data-theme="light"] .brand{color:#171717}
+:root[data-theme="light"] .brand small{color:#666}
+:root[data-theme="light"] .nav{color:#555;background:#fff}
+:root[data-theme="light"] .lang{background:#fff;color:#171717;border-color:#e1e1e1}
+:root[data-theme="light"] .menu{color:#171717}
+:root[data-theme="light"] .metrics{background:#f3f3f3;border-color:#e1e1e1}
+:root[data-theme="light"] .metric strong{color:#171717}
+:root[data-theme="light"] .section-head h1,:root[data-theme="light"] .section-head h2,:root[data-theme="light"] .material h2,:root[data-theme="light"] .material-detail h3{color:#171717}
+:root[data-theme="light"] .section-head p,:root[data-theme="light"] .copy{color:#555}
+:root[data-theme="light"] .info-card,:root[data-theme="light"] .product-card,:root[data-theme="light"] .application-card{background:#fff;border-color:#e1e1e1}
+:root[data-theme="light"] .info-card b,:root[data-theme="light"] .product-card h3,:root[data-theme="light"] .application-card h3{color:#171717}
+:root[data-theme="light"] .info-card span,:root[data-theme="light"] .product-card p,:root[data-theme="light"] .application-card p{color:#666}
+:root[data-theme="light"] .product-symbol{background:#171717;color:#ff914d}
+:root[data-theme="light"] .material:nth-of-type(even){background:#f7f7f7}
+:root[data-theme="light"] .chip{background:#eee;color:#555}
+:root[data-theme="light"] .applications{background:#f5f5f5;border-color:#e1e1e1}
+:root[data-theme="light"] .applications p{color:#555}
+:root[data-theme="light"] .table-wrap{border-color:#e1e1e1}
+:root[data-theme="light"] th{background:#eee;color:#171717;border-color:#e1e1e1}
+:root[data-theme="light"] td{color:#555;border-color:#e1e1e1}
+:root[data-theme="light"] tbody tr:nth-child(even){background:#fff}
+:root[data-theme="light"] .contact-band{background:#111}
+:root[data-theme="light"] .contact-card{background:#242424;border-color:#444}
+:root[data-theme="light"] .visual-note{background:#fff;color:#171717}
+:root[data-theme="light"] .site-footer{background:#111;color:#bdbdbd}
+:root[data-theme="light"] .foot .brand{color:#fff}
+:root[data-theme="light"] .foot .brand small{color:#b8b8b8}
+:root[data-theme="light"] .foot-copy{color:#b8b8b8}
+:root[data-theme="light"] .foot-copy a{color:#fff}
+:root[data-theme="light"] .page-hero{background:#111}
+:root[data-theme="dark"] body{background:#111;color:#f2f2f2}
+:root[data-theme="dark"] .site-header{background:rgba(17,17,17,.96);border-bottom-color:#383838}
+:root[data-theme="dark"] .brand{color:#f5f5f5}
+:root[data-theme="dark"] .brand small{color:#aaa}
+:root[data-theme="dark"] .nav{color:#ddd;background:#111}
+:root[data-theme="dark"] .lang{background:#1b1b1b;color:#f5f5f5;border-color:#444}
+:root[data-theme="dark"] .menu{color:#f5f5f5}
+:root[data-theme="dark"] .metrics{background:#1b1b1b;border-color:#383838}
+:root[data-theme="dark"] .metric strong{color:#f5f5f5}
+:root[data-theme="dark"] .section-head h1,:root[data-theme="dark"] .section-head h2,:root[data-theme="dark"] .material h2,:root[data-theme="dark"] .material-detail h3{color:#f5f5f5}
+:root[data-theme="dark"] .section-head p,:root[data-theme="dark"] .copy{color:#c4c4c4}
+:root[data-theme="dark"] .info-card,:root[data-theme="dark"] .product-card,:root[data-theme="dark"] .application-card{background:#1b1b1b;border-color:#383838}
+:root[data-theme="dark"] .info-card b,:root[data-theme="dark"] .product-card h3,:root[data-theme="dark"] .application-card h3{color:#f5f5f5}
+:root[data-theme="dark"] .info-card span,:root[data-theme="dark"] .product-card p,:root[data-theme="dark"] .application-card p{color:#c4c4c4}
+:root[data-theme="dark"] .product-symbol{background:#080808;color:#ff914d}
+:root[data-theme="dark"] .material:nth-of-type(even){background:#151515}
+:root[data-theme="dark"] .chip{background:#292929;color:#e0e0e0}
+:root[data-theme="dark"] .applications{background:#1b1b1b;border-color:#383838}
+:root[data-theme="dark"] .applications p{color:#c8c8c8}
+:root[data-theme="dark"] .table-wrap{border-color:#383838}
+:root[data-theme="dark"] th{background:#292929;color:#f5f5f5;border-color:#383838}
+:root[data-theme="dark"] td{color:#c8c8c8;border-color:#383838}
+:root[data-theme="dark"] tbody tr:nth-child(even){background:#202020}
+:root[data-theme="dark"] .contact-band{background:#080808}
+:root[data-theme="dark"] .contact-card{background:#1b1b1b;border-color:#444}
+:root[data-theme="dark"] .visual-note{background:#1b1b1b;color:#f5f5f5}
+:root[data-theme="dark"] .site-footer{background:#080808;color:#b8b8b8}
+:root[data-theme="dark"] .foot .brand{color:#f5f5f5}
+:root[data-theme="dark"] .foot .brand small{color:#b8b8b8}
+:root[data-theme="dark"] .foot-copy{color:#b8b8b8}
+:root[data-theme="dark"] .foot-copy a{color:#f5f5f5}
+:root[data-theme="dark"] .page-hero{background:#080808}
+@media(max-width:600px){.theme-switch button{width:27px;height:27px}.theme-switch{gap:1px}}
