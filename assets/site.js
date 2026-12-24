@@ -1,5 +1,29 @@
 (() => {
   const root = document.documentElement;
+  const themeButtons = document.querySelectorAll("[data-theme-choice]");
+  const themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+  const savedTheme = localStorage.getItem("hcomb-theme");
+  let themeMode = ["light", "dark", "auto"].includes(savedTheme) ? savedTheme : "auto";
+
+  function applyTheme() {
+    const resolved = themeMode === "auto" ? (themeMedia.matches ? "dark" : "light") : themeMode;
+    root.dataset.theme = resolved;
+    root.style.colorScheme = resolved;
+    themeButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.themeChoice === themeMode));
+    });
+  }
+
+  themeButtons.forEach((button) => button.addEventListener("click", () => {
+    themeMode = button.dataset.themeChoice;
+    localStorage.setItem("hcomb-theme", themeMode);
+    applyTheme();
+  }));
+  themeMedia.addEventListener?.("change", () => {
+    if (themeMode === "auto") applyTheme();
+  });
+  applyTheme();
+
   const buttons = document.querySelectorAll("[data-language-toggle]");
   const saved = localStorage.getItem("hcomb-language");
   const initial = saved === "en" ? "en" : "uk";
