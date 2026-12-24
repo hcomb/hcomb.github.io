@@ -1,0 +1,18 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b43"><title>Новини — Honeycomb Structures</title><link rel="stylesheet" href="../assets/site.css"></head><body><header><div class="wrap head">
+<a class="brand" href="../index.html"><span class="mark">⬡</span><span>HONEYCOMB<small>STRUCTURES</small></span></a>
+<nav class="nav" id="nav">
+<a href="../index.html" data-ua="Головна" data-en="Home">Головна</a>
+<a href="about.html" data-ua="Про компанію" data-en="About">Про компанію</a>
+<a href="products.html" data-ua="Продукція" data-en="Products">Продукція</a>
+<a href="production.html" data-ua="Виробництво" data-en="Manufacturing">Виробництво</a>
+<a href="news.html" data-ua="Новини" data-en="News">Новини</a>
+<a href="contacts.html" data-ua="Контакти" data-en="Contacts">Контакти</a></nav>
+<div class="right"><button class="lang" id="lang" aria-label="Change language">EN</button><button class="menu" id="menu" aria-label="Open menu">☰</button></div>
+</div></header><main><section class="news"><div class="wrap"><div class="section-head"><div class="eyebrow">NEWS</div><h1 data-ua="Новини" data-en="News">Новини</h1><p data-ua="Незабаром тут з’являтимуться новини компанії." data-en="Company news will appear here soon.">Незабаром тут з’являтимуться новини компанії.</p></div></div></section></main><footer><div class="wrap"><div class="brand"><span class="mark">⬡</span><span>HONEYCOMB<small>STRUCTURES</small></span></div><p>+38 (093) 515-61-99 · +38 (067) 568-50-84 · hcomb.ind@gmail.com</p><small>© <span id="year"></span> Honeycomb Structures</small></div></footer><script>
+let language='uk';const langBtn=document.getElementById('lang');
+function setLanguage(next){language=next;document.documentElement.lang=next;document.querySelectorAll('[data-ua]').forEach(el=>{const v=el.dataset[next];if(v!==undefined)el.textContent=v});langBtn.textContent=next==='uk'?'EN':'UA';}
+langBtn.addEventListener('click',()=>setLanguage(language==='uk'?'en':'uk'));
+document.getElementById('menu').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script></body></html>
