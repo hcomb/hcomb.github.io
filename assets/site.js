@@ -2,7 +2,9 @@
   const root = document.documentElement;
   const themeButtons = document.querySelectorAll("[data-theme-choice]");
   const themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
-  const readSetting = (key) => { try { return localStorage.getItem(key); } catch (_) { return null; } };\n  const writeSetting = (key, value) => { try { localStorage.setItem(key, value); } catch (_) {} };\n  const savedTheme = readSetting("hcomb-theme");
+  const readSetting = (key) => { try { return localStorage.getItem(key); } catch (_) { return null; } };
+  const writeSetting = (key, value) => { try { localStorage.setItem(key, value); } catch (_) {} };
+  const savedTheme = readSetting("hcomb-theme");
   let themeMode = ["light", "dark", "auto"].includes(savedTheme) ? savedTheme : "auto";
 
   function applyTheme() {
