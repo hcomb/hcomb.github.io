@@ -60,21 +60,27 @@ section{padding:88px 0}.section-head{max-width:740px;margin-bottom:42px}.section
  .page-hero:after{color:#ffffff08}
 }
 
-/* Homepage hero: industrial material presentation */
-.hero{background:#111}
-.hero:after{background:linear-gradient(115deg,transparent 0 56%,rgba(255,255,255,.045) 56% 56.2%,transparent 56.2%),radial-gradient(circle at 78% 48%,rgba(255,138,61,.16),transparent 34%)}
-.hero-grid{grid-template-columns:1.02fr .98fr;min-height:640px;gap:36px}
-.hero h1{max-width:650px;font-weight:850}
+
+
+/* Homepage — animated honeycomb field and official presentation mark */
+.brand{gap:12px}
+.brand-logo{display:block;width:38px;height:44px;object-fit:contain;flex:none}
+.hero{background:#111;isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 0 55%,rgba(255,255,255,.025) 55.1%,transparent 55.3%),radial-gradient(ellipse at 82% 45%,rgba(255,138,61,.10),transparent 38%)}
+.hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);min-height:630px;gap:28px;padding:72px 0}
+.hero-copy{position:relative;z-index:2}
+.hero h1{max-width:650px;font-size:clamp(42px,5.2vw,68px);font-weight:820}
 .hero .eyebrow{color:#ff8a3d}
-.hero-visual--core{min-height:470px;isolation:isolate}
-.core-art{width:100%;max-width:610px;filter:drop-shadow(0 28px 28px #0008);transform:translateY(4px)}
-.core-art svg{display:block;width:100%;height:auto;overflow:visible}
-.core-label{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;color:#f5f5f5;font-size:9px;font-weight:800;letter-spacing:.16em}
-.core-label--top{top:30px;right:0;flex-direction:column;align-items:flex-end;gap:4px}
-.core-label--top span{color:#ff8a3d}
-.core-label--top b{font-size:12px;letter-spacing:.12em}
-.core-label--bottom{left:4%;bottom:22px;padding:12px 15px;background:#1b1b1b;border-left:3px solid #ff8a3d;box-shadow:0 12px 28px #0005}
-.core-label--bottom i{width:7px;height:7px;background:#ff8a3d;border-radius:50%}
+.geometry-stage{position:relative;min-height:460px;overflow:hidden;isolation:isolate}
+.geometry-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.geometry-stage:before{content:"";position:absolute;inset:8% 2%;border:1px solid rgba(255,255,255,.07);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);pointer-events:none}
+.geometry-index,.geometry-caption{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;color:#b8b8b8;font-size:9px;font-weight:800;letter-spacing:.17em;pointer-events:none}
+.geometry-index{top:28px;right:4%}
+.geometry-index span:first-child{color:#ff8a3d;font-size:12px}
+.geometry-index i{width:30px;height:1px;background:#ff8a3d}
+.geometry-caption{left:4%;bottom:24px;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 15px;background:rgba(17,17,17,.82);border-left:2px solid #ff8a3d}
+.geometry-caption b{color:#fff;font-size:12px;letter-spacing:.2em}
+.geometry-caption span{font-size:8px;color:#999;letter-spacing:.16em}
 .metrics{background:#f1f1f1}
 .metric strong{font-size:29px}
 .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -82,22 +88,25 @@ section{padding:88px 0}.section-head{max-width:740px;margin-bottom:42px}.section
 .product-card:hover{border-top-color:#ff8a3d}
 .product-symbol{font-weight:800}
 @media(prefers-color-scheme:dark){
+ .brand-logo{filter:invert(1)}
  .metrics{background:#191919}
  .metric{border-right-color:#383838}
- .core-label--bottom{background:#1b1b1b}
+ .geometry-caption{background:rgba(17,17,17,.88)}
 }
 @media(max-width:920px){
- .hero-grid{grid-template-columns:1fr;gap:4px;min-height:auto}
- .hero-visual--core{min-height:350px;margin-top:8px}
- .core-art{max-width:520px}
- .core-label--top{right:5%}
+ .hero-grid{grid-template-columns:1fr;gap:4px;min-height:auto;padding:62px 0}
+ .geometry-stage{min-height:340px;margin-top:8px}
 }
 @media(max-width:600px){
- .hero-visual--core{min-height:245px;margin-top:0}
- .core-art{width:108%;max-width:none;margin-left:-4%}
- .core-label--top{top:0;right:0;font-size:8px}
- .core-label--top b{font-size:10px}
- .core-label--bottom{left:0;bottom:4px;padding:9px 10px;font-size:7px;gap:6px}
+ .brand-logo{width:32px;height:38px}
+ .hero-grid{padding:48px 0}
+ .hero h1{font-size:42px}
+ .geometry-stage{min-height:250px;margin-top:0}
+ .geometry-index{top:10px;right:2%;font-size:8px}
+ .geometry-caption{left:0;bottom:8px;padding:9px 11px}
  .product-grid{grid-template-columns:1fr}
  .product-card{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .geometry-canvas{opacity:.82}
 }
