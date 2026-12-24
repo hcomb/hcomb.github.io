@@ -296,7 +296,7 @@ body{font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:
 
 
 /* Product photographs extracted from the company presentation */
-.material-photo{margin:22px auto 24px;display:flex;align-items:center;justify-content:center;text-align:center}
-.material-photo img{display:block;width:260px;height:auto;max-width:76vw;max-height:230px;aspect-ratio:120/103;object-fit:contain;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
-@media(max-width:600px){.material-photo{margin:18px auto 20px}.material-photo img{width:220px;max-width:78vw;max-height:190px}}
-@media(prefers-reduced-motion:reduce){.material-photo img{scroll-behavior:auto}}
+.material-photo{width:min(100%,760px);margin:0 auto 34px;display:flex;align-items:center;justify-content:center;text-align:center}
+.material-photo img{display:block;width:min(100%,620px);height:auto;max-width:90vw;max-height:390px;object-fit:contain;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+@media(max-width:600px){.material-photo{margin:0 auto 26px}.material-photo img{width:min(100%,460px);max-width:90vw;max-height:300px}}
+
