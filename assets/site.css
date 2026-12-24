@@ -383,3 +383,8 @@ body{font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:
 :root[data-theme="dark"] .table-wrap{background:#171717}
 :root[data-theme="dark"] tbody tr:nth-child(even){background:#202020}
 :root[data-theme="dark"] .material-photo img{background:transparent}
+
+/* Theme selector frame follows the selected appearance */
+:root[data-theme="light"] .theme-switch{background:#fff;border-color:#e1e1e1}
+:root[data-theme="dark"] .theme-switch{background:#1b1b1b;border-color:#444}
+:root[data-theme="dark"] .theme-switch button{color:#c4c4c4}
