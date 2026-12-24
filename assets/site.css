@@ -269,3 +269,27 @@ body{font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:
  .application-card,.application-visual *{animation:none!important;transition:none!important}
  .application-card:hover{transform:none}
 }
+
+
+/* More expressive construction, wardrobe and packaging motions */
+.crane-motion{transform-box:view-box;transform-origin:265px 31px}
+.crane-boom{transform-box:view-box;transform-origin:265px 31px;animation:app-crane-swing 6s ease-in-out infinite}
+.crane-hook{animation:app-hook-lift 4.5s ease-in-out infinite}
+.wardrobe-left,.wardrobe-right{transform-box:view-box;transform-origin:105px 74px}
+.wardrobe-left{animation:app-wardrobe-left 6s ease-in-out infinite}
+.wardrobe-right{transform-box:view-box;transform-origin:251px 74px;animation:app-wardrobe-right 6s ease-in-out infinite}
+.box-flap-back{transform-box:view-box;transform-origin:177px 32px;animation:app-flap-back 5.5s ease-in-out infinite}
+.box-flap-left{transform-box:view-box;transform-origin:112px 61px;animation:app-flap-left 5.5s ease-in-out infinite}
+.box-flap-right{transform-box:view-box;transform-origin:247px 61px;animation:app-flap-right 5.5s ease-in-out infinite}
+.box-flap-front{transform-box:view-box;transform-origin:178px 96px;animation:app-flap-front 5.5s ease-in-out infinite}
+@keyframes app-crane-swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+@keyframes app-hook-lift{0%,100%{transform:translateY(5px)}50%{transform:translateY(-8px)}}
+@keyframes app-wardrobe-left{0%,18%,82%,100%{transform:perspective(400px) rotateY(0)}38%,62%{transform:perspective(400px) rotateY(-58deg)}}
+@keyframes app-wardrobe-right{0%,18%,82%,100%{transform:perspective(400px) rotateY(0)}38%,62%{transform:perspective(400px) rotateY(58deg)}}
+@keyframes app-flap-back{0%,16%,82%,100%{transform:rotateX(0)}38%,60%{transform:rotateX(-62deg)}}
+@keyframes app-flap-left{0%,16%,82%,100%{transform:rotateY(0)}38%,60%{transform:rotateY(-65deg)}}
+@keyframes app-flap-right{0%,16%,82%,100%{transform:rotateY(0)}38%,60%{transform:rotateY(65deg)}}
+@keyframes app-flap-front{0%,16%,82%,100%{transform:rotateX(0)}38%,60%{transform:rotateX(55deg)}}
+@media(prefers-reduced-motion:reduce){
+ .crane-boom,.crane-hook,.wardrobe-left,.wardrobe-right,.box-flap-back,.box-flap-left,.box-flap-right,.box-flap-front{animation:none!important}
+}
