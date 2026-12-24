@@ -3,6 +3,7 @@
   const buttons = document.querySelectorAll("[data-language-toggle]");
   const saved = localStorage.getItem("hcomb-language");
   const initial = saved === "en" ? "en" : "uk";
+
   function setLanguage(language) {
     root.lang = language;
     document.querySelectorAll("[data-uk][data-en]").forEach((node) => {
@@ -14,6 +15,7 @@
     });
     localStorage.setItem("hcomb-language", language);
   }
+
   buttons.forEach((button) => button.addEventListener("click", () => setLanguage(root.lang === "uk" ? "en" : "uk")));
   document.querySelectorAll("[data-menu-toggle]").forEach((button) => {
     button.addEventListener("click", () => document.querySelector("[data-site-nav]")?.classList.toggle("open"));
@@ -24,94 +26,127 @@
   document.querySelectorAll("[data-year]").forEach((node) => node.textContent = new Date().getFullYear());
   setLanguage(initial);
 
-  // Lightweight canvas honeycomb: a quiet structural field, not a hero illustration.
+  // Animated 3D honeycomb core: extruded hexagonal cells rotate gently in perspective.
   const canvas = document.querySelector("[data-honeycomb-canvas]");
-  if (canvas) {
-    const ctx = canvas.getContext("2d", { alpha: true });
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
-    let width = 0, height = 0, dpr = 1, raf = 0, last = 0;
-    let pointer = { x: .5, y: .5, active: false };
-    let cells = [];
-    const hexR = 30;
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      width = Math.max(1, rect.width);
-      height = Math.max(1, rect.height);
-      dpr = Math.min(window.devicePixelRatio || 1, 1.7);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cells = [];
-      const dx = hexR * 1.72, dy = hexR * 1.5;
-      for (let row = -2, y = -dy; y < height + dy * 2; row++, y += dy) {
-        for (let col = -2, x = -dx; x < width + dx * 2; col++, x += dx) {
-          const stagger = row % 2 ? dx / 2 : 0;
-          const px = x + stagger;
-          const nx = px / width, ny = y / height;
-          const edge = Math.min(nx, 1 - nx, ny, 1 - ny);
-          const fade = Math.max(.12, Math.min(.78, .22 + edge * 1.5));
-          cells.push({ x:px, y, phase:(col * .73 + row * .41), fade, row, col });
-        }
-      }
-      draw(0);
-    };
-    const draw = (time) => {
-      ctx.clearRect(0, 0, width, height);
-      const t = time * .00022;
-      const dx = hexR * 1.72, dy = hexR * 1.5;
-      cells.forEach((cell) => {
-        const wave = Math.sin(t + cell.phase) * .5 + .5;
-        const drift = reduceMotion ? 0 : Math.sin(t * .55 + cell.phase) * 2.1;
-        const px = cell.x + (pointer.active && !coarsePointer ? (pointer.x - .5) * 12 : 0);
-        const py = cell.y + drift + (pointer.active && !coarsePointer ? (pointer.y - .5) * 8 : 0);
-        const radius = hexR * (.94 + wave * (reduceMotion ? .015 : .035));
-        const accent = (Math.sin(t * 1.4 + cell.phase * .8) > .88);
-        ctx.beginPath();
-        for (let k=0;k<6;k++) {
-          const a = Math.PI / 3 * k + Math.PI / 6;
-          const x = px + radius * Math.cos(a), y = py + radius * Math.sin(a);
-          if (k===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
-        }
-        ctx.closePath();
-        ctx.strokeStyle = accent ? `rgba(255,138,61,${.22 + wave*.22})` : `rgba(205,211,215,${cell.fade * (.12 + wave*.07)})`;
-        ctx.lineWidth = accent ? 1.25 : .8;
-        ctx.stroke();
-        if (accent) {
-          ctx.beginPath();
-          ctx.arc(px, py, 2.1, 0, Math.PI*2);
-          ctx.fillStyle = "rgba(255,138,61,.68)";
-          ctx.fill();
-        }
-      });
-      // A fine orange signal travels through the field.
-      if (!reduceMotion) {
-        const scan = ((time * .035) % (width + 180)) - 90;
-        ctx.beginPath();
-        ctx.moveTo(scan, 0);
-        ctx.lineTo(scan - 90, height);
-        ctx.strokeStyle = "rgba(255,138,61,.12)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-    };
-    const animate = (now) => {
-      if (now - last > 32) { draw(now); last = now; }
-      raf = requestAnimationFrame(animate);
-    };
-    const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
-    const start = () => { if (!reduceMotion && !document.hidden && !raf) raf = requestAnimationFrame(animate); };
-    if (!coarsePointer) {
-      canvas.addEventListener("pointermove", (event) => {
-        const rect = canvas.getBoundingClientRect();
-        pointer = { x:(event.clientX-rect.left)/rect.width, y:(event.clientY-rect.top)/rect.height, active:true };
-      }, { passive:true });
-      canvas.addEventListener("pointerleave", () => { pointer.active = false; }, { passive:true });
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d", { alpha: true });
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  let width = 1, height = 1, dpr = 1, raf = 0, last = 0;
+  let pointer = { x: 0, y: 0, active: false };
+  const cols = 8, rows = 7, radius = 29, depth = 23;
+
+  const resize = () => {
+    const rect = canvas.getBoundingClientRect();
+    width = Math.max(1, rect.width);
+    height = Math.max(1, rect.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.7);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw(0);
+  };
+
+  const project = (x, y, z, ay, ax) => {
+    const x1 = x * Math.cos(ay) - z * Math.sin(ay);
+    const z1 = x * Math.sin(ay) + z * Math.cos(ay);
+    const y1 = y * Math.cos(ax) - z1 * Math.sin(ax);
+    const z2 = y * Math.sin(ax) + z1 * Math.cos(ax);
+    const perspective = 720 / (720 + z2);
+    return { x: width * .51 + x1 * perspective, y: height * .49 + y1 * perspective, z: z2 };
+  };
+
+  const drawHex = (cx, cy, cz, ay, ax, pulse, phase) => {
+    const front = [], back = [];
+    for (let i = 0; i < 6; i++) {
+      const angle = Math.PI / 3 * i + Math.PI / 6;
+      const vx = Math.cos(angle) * radius * pulse;
+      const vy = Math.sin(angle) * radius * pulse;
+      front.push(project(cx + vx, cy + vy, cz + depth / 2, ay, ax));
+      back.push(project(cx + vx, cy + vy, cz - depth / 2, ay, ax));
     }
-    document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
-    if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas.parentElement);
-    else window.addEventListener("resize", resize, { passive:true });
-    resize();
-    if (!reduceMotion) start();
+    const avgZ = front.reduce((sum, p) => sum + p.z, 0) / 6;
+    ctx.beginPath();
+    front.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+    ctx.closePath();
+    ctx.strokeStyle = `rgba(255,145,77,${.22 + pulse * .12})`;
+    ctx.lineWidth = 1.05;
+    ctx.stroke();
+
+    for (let i = 0; i < 6; i++) {
+      const a = front[i], b = back[i];
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      const glow = Math.sin(phase) > .72 && i % 2 === 0;
+      ctx.strokeStyle = glow ? "rgba(255,145,77,.7)" : `rgba(220,225,230,${.12 + Math.max(0, 1 - avgZ / 360) * .13})`;
+      ctx.lineWidth = glow ? 1.4 : .75;
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    back.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+    ctx.closePath();
+    ctx.strokeStyle = "rgba(255,145,77,.15)";
+    ctx.lineWidth = .75;
+    ctx.stroke();
+  };
+
+  const draw = (time) => {
+    ctx.clearRect(0, 0, width, height);
+    const t = reduceMotion ? 0 : time * .00018;
+    const ay = .48 + Math.sin(t) * .22 + (pointer.active && !coarsePointer ? pointer.x * .12 : 0);
+    const ax = -.18 + Math.cos(t * .8) * .11 + (pointer.active && !coarsePointer ? pointer.y * .08 : 0);
+    const spacingX = radius * 1.72;
+    const spacingY = radius * 1.5;
+    const offsetX = (cols - 1) * spacingX / 2;
+    const offsetY = (rows - 1) * spacingY / 2;
+
+    const cells = [];
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        const x = col * spacingX - offsetX + (row % 2 ? spacingX / 2 : 0);
+        const y = row * spacingY - offsetY;
+        const phase = row * .8 + col * .62;
+        const wave = Math.sin(t * 2 + phase);
+        cells.push({ x, y, z: wave * 7, pulse: 1 + wave * .045, phase });
+      }
+    }
+    cells.sort((a, b) => a.z - b.z);
+    cells.forEach((cell) => drawHex(cell.x, cell.y, cell.z, ay, ax, cell.pulse, t + cell.phase));
+
+    // Fine orange datum line and small technical registration marks.
+    ctx.strokeStyle = "rgba(255,145,77,.25)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(width * .08, height * .88);
+    ctx.lineTo(width * .92, height * .88);
+    ctx.stroke();
+    for (let i = 0; i < 9; i++) {
+      const x = width * (.08 + i * .105);
+      ctx.beginPath();
+      ctx.moveTo(x, height * .88 - 3);
+      ctx.lineTo(x, height * .88 + 3);
+      ctx.stroke();
+    }
+  };
+
+  const animate = (now) => {
+    if (now - last > 32) { draw(now); last = now; }
+    raf = requestAnimationFrame(animate);
+  };
+  const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
+  const start = () => { if (!reduceMotion && !document.hidden && !raf) raf = requestAnimationFrame(animate); };
+
+  if (!coarsePointer) {
+    canvas.addEventListener("pointermove", (event) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer = { x: (event.clientX - rect.left) / rect.width - .5, y: (event.clientY - rect.top) / rect.height - .5, active: true };
+    }, { passive: true });
+    canvas.addEventListener("pointerleave", () => { pointer.active = false; }, { passive: true });
   }
+  document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas.parentElement);
+  else window.addEventListener("resize", resize, { passive: true });
+  resize();
+  if (!reduceMotion) start();
 })();
