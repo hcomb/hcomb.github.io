@@ -170,30 +170,43 @@
         ctx.moveTo(4,1); ctx.lineTo(9,6); ctx.lineTo(5,7);
         ctx.moveTo(-2,9); ctx.lineTo(0,13); ctx.lineTo(2,9);
         ctx.moveTo(0,-4); ctx.arc(0,-4,1.8,0,Math.PI*2); break;
-      case 1: // helicopter
+      case 1: // satellite
+        ctx.moveTo(0,-5); ctx.lineTo(5,0); ctx.lineTo(0,5); ctx.lineTo(-5,0); ctx.closePath();
+        ctx.moveTo(-8,-8); ctx.lineTo(-4,-4); ctx.lineTo(-8,0); ctx.lineTo(-12,-4); ctx.closePath();
+        ctx.moveTo(8,8); ctx.lineTo(4,4); ctx.lineTo(8,0); ctx.lineTo(12,4); ctx.closePath();
+        ctx.moveTo(-5,0); ctx.lineTo(-9,4); ctx.moveTo(5,0); ctx.lineTo(9,-4);
+        ctx.moveTo(0,-5); ctx.lineTo(0,-10); ctx.arc(0,-11,1,0,Math.PI*2); break;
+      case 2: // helicopter
         ctx.moveTo(-7,1); ctx.quadraticCurveTo(-6,-5,1,-5); ctx.lineTo(5,-3); ctx.lineTo(7,1); ctx.lineTo(2,4); ctx.lineTo(-5,4); ctx.closePath();
         ctx.moveTo(1,-5); ctx.lineTo(1,-9); ctx.moveTo(-7,-10); ctx.lineTo(9,-10);
         ctx.moveTo(7,-1); ctx.lineTo(11,-4); ctx.moveTo(11,-6); ctx.lineTo(11,-2);
         ctx.moveTo(-4,5); ctx.lineTo(-6,8); ctx.moveTo(3,5); ctx.lineTo(5,8); ctx.moveTo(-7,8); ctx.lineTo(7,8); break;
-      case 2: // airplane
+      case 3: // civilian UAV / quadcopter
+        ctx.moveTo(-4,-2); ctx.lineTo(0,1); ctx.lineTo(4,-2); ctx.lineTo(0,5); ctx.closePath();
+        ctx.moveTo(-3,-2); ctx.lineTo(-8,-7); ctx.moveTo(-8,-10); ctx.lineTo(-8,-4);
+        ctx.moveTo(3,-2); ctx.lineTo(8,-7); ctx.moveTo(8,-10); ctx.lineTo(8,-4);
+        ctx.moveTo(-3,2); ctx.lineTo(-8,7); ctx.moveTo(-11,7); ctx.lineTo(-5,7);
+        ctx.moveTo(3,2); ctx.lineTo(8,7); ctx.moveTo(5,7); ctx.lineTo(11,7);
+        ctx.moveTo(-10,-10); ctx.lineTo(-6,-10); ctx.moveTo(6,-10); ctx.lineTo(10,-10); break;
+      case 4: // airplane
         ctx.moveTo(0,-11); ctx.lineTo(2,-2); ctx.lineTo(10,3); ctx.lineTo(10,5); ctx.lineTo(2,3);
         ctx.lineTo(1,9); ctx.lineTo(4,11); ctx.lineTo(4,12); ctx.lineTo(0,11); ctx.lineTo(-4,12);
         ctx.lineTo(-4,11); ctx.lineTo(-1,9); ctx.lineTo(-2,3); ctx.lineTo(-10,5); ctx.lineTo(-10,3); ctx.lineTo(-2,-2); ctx.closePath(); break;
-      case 3: // vessel
+      case 5: // vessel
         ctx.moveTo(-11,4); ctx.lineTo(10,4); ctx.lineTo(6,9); ctx.lineTo(-7,9); ctx.closePath();
         ctx.moveTo(-5,3); ctx.lineTo(-5,-4); ctx.lineTo(3,-4); ctx.lineTo(3,3);
         ctx.moveTo(-1,-4); ctx.lineTo(-1,-10); ctx.moveTo(-1,-9); ctx.lineTo(5,-5);
         ctx.moveTo(-8,12); ctx.quadraticCurveTo(0,14,8,12); break;
-      case 4: // train
+      case 6: // train
         ctx.moveTo(-8,7); ctx.lineTo(-8,-5); ctx.quadraticCurveTo(-8,-8,-5,-8); ctx.lineTo(5,-8); ctx.quadraticCurveTo(8,-8,8,-5); ctx.lineTo(8,7); ctx.closePath();
         ctx.moveTo(-5,-4); ctx.lineTo(5,-4); ctx.lineTo(5,1); ctx.lineTo(-5,1); ctx.closePath();
         ctx.moveTo(-5,7); ctx.arc(-4,8,2,0,Math.PI*2); ctx.moveTo(7,8); ctx.arc(4,8,2,0,Math.PI*2);
         ctx.moveTo(-3,-11); ctx.lineTo(3,-11); break;
-      case 5: // building
+      case 7: // building
         ctx.moveTo(-8,11); ctx.lineTo(-8,-8); ctx.lineTo(8,-8); ctx.lineTo(8,11); ctx.closePath();
         for (let yy=-4; yy<=5; yy+=5) for (let xx=-4; xx<=4; xx+=8) { ctx.moveTo(xx-1,yy-1); ctx.lineTo(xx+1,yy-1); ctx.lineTo(xx+1,yy+1); ctx.lineTo(xx-1,yy+1); ctx.closePath(); }
         ctx.moveTo(-2,11); ctx.lineTo(-2,5); ctx.lineTo(2,5); ctx.lineTo(2,11); break;
-      case 6: // furniture / chair
+      case 8: // furniture / chair
         ctx.moveTo(-6,-9); ctx.lineTo(-6,2); ctx.lineTo(6,2); ctx.lineTo(6,-5);
         ctx.moveTo(-7,2); ctx.lineTo(-7,6); ctx.lineTo(7,6); ctx.lineTo(7,2);
         ctx.moveTo(-5,6); ctx.lineTo(-6,11); ctx.moveTo(5,6); ctx.lineTo(6,11);
@@ -239,7 +252,7 @@
     }
     cells.sort((a, b) => a.z - b.z);
     // Highlight the central cell and its six immediate hexagonal neighbours.
-    const iconStep = Math.floor(time / 1900) % 8;
+    const iconStep = Math.floor(time / 1900) % 10;
     const iconPhase = (time % 1900) / 1900;
     const iconFade = Math.max(0, Math.min(1, iconPhase / .16, (1 - iconPhase) / .16));
     const iconCell = cells.find((cell) => cell.row === 3 && cell.col === 3);
