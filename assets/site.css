@@ -321,3 +321,26 @@ body{font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:
 :root[data-theme="light"] .theme-switch{background:#fff;border-color:#e1e1e1}
 :root[data-theme="dark"] .theme-switch{background:#1b1b1b;border-color:#444}
 :root[data-theme="dark"] .theme-switch button{color:#c4c4c4}
+
+/* Keep the hero's technical labels clearly above the animated canvas. */
+.geometry-index,
+.geometry-caption{
+  z-index:5;
+  opacity:1;
+  visibility:visible;
+}
+.geometry-index{
+  color:#ededed;
+  background:rgba(17,17,17,.82);
+  padding:10px 12px;
+  border:1px solid rgba(255,255,255,.12);
+  border-right:2px solid #ff8a3d;
+  text-shadow:0 1px 5px rgba(0,0,0,.85);
+}
+.geometry-index span:first-child{color:#ff9a5b}
+.geometry-index span:last-child{color:#ededed}
+.geometry-caption{
+  background:rgba(17,17,17,.9);
+  border-left:2px solid #ff8a3d;
+  text-shadow:0 1px 5px rgba(0,0,0,.85);
+}
