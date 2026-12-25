@@ -62,13 +62,6 @@
   let width = 1, height = 1, dpr = 1, raf = 0, last = 0;
   let pointer = { x: 0, y: 0, active: false };
   const cols = 8, rows = 7, radius = 28, depth = 24, layers = 1;
-  const particles = Array.from({ length: 34 }, (_, i) => ({
-    x: ((i * 47) % 101) / 100,
-    y: ((i * 71 + 13) % 97) / 100,
-    phase: i * 1.73,
-    size: 0.7 + (i % 3) * 0.35
-  }));
-
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
     width = Math.max(1, rect.width);
