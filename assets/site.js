@@ -220,6 +220,10 @@
     ctx.restore();
   };
 
+  // Company mark is the closing frame of the application showcase.
+  const brandMark = new Image();
+  brandMark.src = "/assets/hcomb-logo.svg";
+
   const draw = (time) => {
     ctx.clearRect(0, 0, width, height);
     const t = reduceMotion ? 0 : time * .00016;
@@ -252,8 +256,8 @@
     }
     cells.sort((a, b) => a.z - b.z);
     // Highlight the central cell and its six immediate hexagonal neighbours.
-    const iconStep = Math.floor(time / 1900) % 10;
-    const iconPhase = (time % 1900) / 1900;
+    const iconStep = Math.floor(time / 3000) % 11;
+    const iconPhase = (time % 3000) / 3000;
     const iconFade = Math.max(0, Math.min(1, iconPhase / .16, (1 - iconPhase) / .16));
     const iconCell = cells.find((cell) => cell.row === 3 && cell.col === 3);
     const iconCluster = new Set(["3:3", "3:2", "3:4", "2:3", "2:4", "4:3", "4:4"]);
@@ -268,11 +272,22 @@
       );
     });
 
-    // The larger pictogram spans the seven-cell area. Repaint the cell contours
-    // over it so the honeycomb geometry remains clearly visible.
+    // The larger pictogram spans the seven-cell area. The final cycle step
+    // replaces it with the illuminated company mark.
     if (iconCell && iconFade > 0) {
       const point = project(iconCell.x, iconCell.y, iconCell.z + depth / 2 + 1, ay, ax);
-      drawApplicationIcon(iconStep, point.x, point.y, iconFade * .82, 2.85);
+      if (iconStep < 10) {
+        drawApplicationIcon(iconStep, point.x, point.y, iconFade * .82, 2.85);
+      } else if (brandMark.complete && brandMark.naturalWidth > 0) {
+        const markWidth = 76;
+        const markHeight = markWidth * 1045 / 902;
+        ctx.save();
+        ctx.globalAlpha = iconFade;
+        ctx.shadowColor = "rgba(255,138,61,.95)";
+        ctx.shadowBlur = 10 + 18 * iconFade;
+        ctx.drawImage(brandMark, point.x - markWidth / 2, point.y - markHeight / 2, markWidth, markHeight);
+        ctx.restore();
+      }
 
       cells.forEach((cell) => {
         if (!iconCluster.has(`${cell.row}:${cell.col}`)) return;
