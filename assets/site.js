@@ -238,26 +238,48 @@
       }
     }
     cells.sort((a, b) => a.z - b.z);
-    // Keep the application highlight anchored to one central honeycomb cell.
+    // Highlight the central cell and its six immediate hexagonal neighbours.
     const iconStep = Math.floor(time / 1900) % 8;
     const iconPhase = (time % 1900) / 1900;
     const iconFade = Math.max(0, Math.min(1, iconPhase / .16, (1 - iconPhase) / .16));
     const iconCell = cells.find((cell) => cell.row === 3 && cell.col === 3);
+    const iconCluster = new Set(["3:3", "3:2", "3:4", "2:3", "2:4", "4:3", "4:4"]);
 
     cells.forEach((cell) => {
-      const isIconCell = cell.row === 3 && cell.col === 3;
-      const cellScan = isIconCell && iconFade > 0
-        ? Math.min(cell.scan, (1 - iconFade) * 1.35)
+      const isIconClusterCell = iconCluster.has(`${cell.row}:${cell.col}`);
+      const cellScan = isIconClusterCell && iconFade > 0
+        ? (1 - iconFade) * 1.5
         : cell.scan;
       drawHex(
         cell.x, cell.y, cell.z, ay, ax, cell.pulse, cellScan, t + cell.phase, cell.layer
       );
     });
 
-    // Larger pictograms appear one by one in the same central cell.
+    // The larger pictogram spans the seven-cell area. Repaint the cell contours
+    // over it so the honeycomb geometry remains clearly visible.
     if (iconCell && iconFade > 0) {
       const point = project(iconCell.x, iconCell.y, iconCell.z + depth / 2 + 1, ay, ax);
-      drawApplicationIcon(iconStep, point.x, point.y, iconFade, 1.65);
+      drawApplicationIcon(iconStep, point.x, point.y, iconFade * .82, 2.85);
+
+      cells.forEach((cell) => {
+        if (!iconCluster.has(`${cell.row}:${cell.col}`)) return;
+        const r = radius * cell.pulse;
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const angle = Math.PI / 3 * i + Math.PI / 6;
+          const p = project(
+            cell.x + Math.cos(angle) * r,
+            cell.y + Math.sin(angle) * r,
+            cell.z + depth / 2 + 1.5,
+            ay, ax
+          );
+          i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = `rgba(218,226,234,${.34 + iconFade * .24})`;
+        ctx.lineWidth = .9;
+        ctx.stroke();
+      });
     }
 
   };
