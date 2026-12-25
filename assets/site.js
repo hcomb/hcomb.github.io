@@ -185,6 +185,8 @@
       cell.x, cell.y, cell.z, ay, ax, cell.pulse, cell.scan, t + cell.phase, cell.layer
     ));
 
+  };
+
   const animate = (now) => {
     if (now - last > 32) { draw(now); last = now; }
     raf = requestAnimationFrame(animate);
