@@ -28,7 +28,7 @@
 
   const buttons = document.querySelectorAll("[data-language-toggle]");
   const saved = readSetting("hcomb-language");
-  const initial = saved === "en" ? "en" : "uk";
+  const initial = root.lang === "en" ? "en" : "uk";
 
   function setLanguage(language) {
     root.lang = language;
