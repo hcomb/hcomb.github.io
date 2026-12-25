@@ -322,18 +322,21 @@ body{font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:
 :root[data-theme="dark"] .theme-switch{background:#1b1b1b;border-color:#444}
 :root[data-theme="dark"] .theme-switch button{color:#c4c4c4}
 
-/* Homepage hero: restrained engineering drawing resolving into a metallic core. */
+/* Homepage hero: animated metallic honeycomb block, theme-aware. */
 .hero{background:#f1f1ef;color:#202326}
-.hero:after{background:linear-gradient(90deg,rgba(255,255,255,.52),transparent 58%),radial-gradient(ellipse at 76% 45%,rgba(205,211,211,.34),transparent 43%)}
+.hero:after{background:radial-gradient(ellipse at 70% 50%,rgba(177,187,190,.22),transparent 48%)}
 .hero .eyebrow{color:#c76520}.hero h1{color:#202326}.hero p{color:#5b6265}
-.hero .btn-outline{color:#25292b;border-color:#b8bfc0}
-.hero .btn-outline:hover{background:#25292b;color:#fff;border-color:#25292b}
-.geometry-stage{min-height:500px}
-.geometry-stage:before{inset:6% 1%;border-color:rgba(45,53,56,.08);clip-path:none}
-.geometry-canvas{filter:drop-shadow(0 24px 26px rgba(32,38,40,.13))}
+.hero .btn-outline{color:#25292b;border-color:#aeb6b8}.hero .btn-outline:hover{background:#25292b;color:#fff;border-color:#25292b}
+.geometry-stage{min-height:500px}.geometry-stage:before{inset:6% 1%;border-color:rgba(45,53,56,.07);clip-path:none}
+.geometry-canvas{filter:drop-shadow(0 22px 24px rgba(32,38,40,.12))}
 .geometry-index{color:#7b8284}.geometry-index span:first-child{color:#c76520}.geometry-index i{background:#c76520}
-.geometry-caption{background:rgba(245,245,242,.88);border-left-color:#d8752d}
-.geometry-caption b{color:#343a3c}.geometry-caption span{color:#777f81}
-@media(max-width:920px){.geometry-stage{min-height:360px}}
-@media(max-width:600px){.geometry-stage{min-height:280px}.geometry-index{color:#555}}
+.geometry-caption{background:rgba(245,245,242,.88);border-left-color:#d8752d}.geometry-caption b{color:#343a3c}.geometry-caption span{color:#777f81}
+:root[data-theme="dark"] .hero{background:#111416;color:#f4f5f4}
+:root[data-theme="dark"] .hero:after{background:radial-gradient(ellipse at 70% 50%,rgba(116,130,135,.16),transparent 48%)}
+:root[data-theme="dark"] .hero .eyebrow{color:#ff9b57}:root[data-theme="dark"] .hero h1{color:#f4f5f4}:root[data-theme="dark"] .hero p{color:#c4cbcd}
+:root[data-theme="dark"] .hero .btn-outline{color:#f0f2f2;border-color:#667175}
+:root[data-theme="dark"] .hero .btn-outline:hover{background:#f0f2f2;color:#171a1c;border-color:#f0f2f2}
+:root[data-theme="dark"] .geometry-index{color:#aab2b4}:root[data-theme="dark"] .geometry-caption{background:rgba(25,29,31,.9)}
+:root[data-theme="dark"] .geometry-caption b{color:#f0f2f2}:root[data-theme="dark"] .geometry-caption span{color:#b9c0c1}
+@media(max-width:920px){.geometry-stage{min-height:360px}}@media(max-width:600px){.geometry-stage{min-height:300px}.geometry-index{color:#555}}
 @media(prefers-reduced-motion:reduce){.geometry-canvas{filter:none}}
