@@ -52,88 +52,69 @@
   document.querySelectorAll("[data-year]").forEach((node) => node.textContent = new Date().getFullYear());
   setLanguage(initial);
 
-  // One-shot transition: engineering drawing becomes a close-up metallic honeycomb core.
-  const canvas = document.querySelector("[data-honeycomb-canvas]");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d", { alpha: true });
-  if (!ctx) return;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
-  let width=1,height=1,dpr=1,raf=0,startedAt=0,progress=reduceMotion?1:0;
-  let pointer={x:0,y:0,active:false};
-  const radius=29,cols=9,rows=8;
-  const ease=(v)=>{const x=Math.max(0,Math.min(1,v));return x*x*(3-2*x);};
-  function resize(){
-    const rect=canvas.getBoundingClientRect();width=Math.max(1,rect.width);height=Math.max(1,rect.height);
-    dpr=Math.min(window.devicePixelRatio||1,coarsePointer?1.35:1.7);
-    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw(progress);
-  }
-  function point(x,y,z,tilt,yaw,scale){
-    const xx=x*Math.cos(yaw)-z*Math.sin(yaw),zz=x*Math.sin(yaw)+z*Math.cos(yaw);
-    const yy=y*Math.cos(tilt)-zz*Math.sin(tilt),z2=y*Math.sin(tilt)+zz*Math.cos(tilt);
-    const perspective=900/(900+z2);
-    return {x:width*.52+xx*scale*perspective,y:height*.49+yy*scale*perspective,z:z2};
-  }
-  function polygon(points,fill,stroke,lineWidth=1){
+  // Slowly scan the honeycomb block and reveal its application areas.
+  const canvas=document.querySelector("[data-honeycomb-canvas]"); if(!canvas)return;
+  const ctx=canvas.getContext("2d",{alpha:true}); if(!ctx)return;
+  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const coarsePointer=window.matchMedia("(pointer: coarse)").matches;
+  let width=1,height=1,dpr=1,raf=0,startedAt=0,elapsed=0,pointer={x:0,y:0,active:false};
+  const apps=[
+    {icon:"🚀",uk:"РАКЕТОБУДУВАННЯ",en:"AEROSPACE"},{icon:"🚁",uk:"ВЕРТОЛЬОТИ",en:"HELICOPTERS"},
+    {icon:"✈️",uk:"АВІАЦІЯ",en:"AVIATION"},{icon:"🚢",uk:"СУДНОБУДУВАННЯ",en:"MARINE"},
+    {icon:"🚆",uk:"ЗАЛІЗНИЧНИЙ ТРАНСПОРТ",en:"RAIL"},{icon:"🏢",uk:"БУДІВНИЦТВО",en:"BUILDING"},
+    {icon:"🪑",uk:"МЕБЛІ",en:"FURNITURE"},{icon:"📦",uk:"ПАКУВАННЯ",en:"PACKAGING"}
+  ];
+  const cols=12,rows=8,cell=20;
+  function hex(x,y,r){return Array.from({length:6},(_,i)=>({x:x+Math.cos(Math.PI/3*i+Math.PI/6)*r,y:y+Math.sin(Math.PI/3*i+Math.PI/6)*r}));}
+  function polygon(points,fill,stroke,w=1){
     ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();
-    if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lineWidth;ctx.stroke();}
+    if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke();}
   }
-  function draw(value){
-    const p=ease(value),blueprint=1-p;ctx.clearRect(0,0,width,height);
-    const scale=Math.min(width/620,height/440)*1.05;
-    const tilt=.48+(pointer.active&&!coarsePointer?pointer.y*.035:0),yaw=-.12+(pointer.active&&!coarsePointer?pointer.x*.045:0);
-    const sx=radius*1.72,sy=radius*1.49,ox=(cols-1)*sx/2,oy=(rows-1)*sy/2,cells=[];
-    for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
-      const x=col*sx-ox+(row%2?sx/2:0),y=row*sy-oy,vertices=[];
-      for(let k=0;k<6;k++){const a=Math.PI/3*k+Math.PI/6;vertices.push([x+Math.cos(a)*radius,y+Math.sin(a)*radius]);}
-      const depth=15+28*p,front=vertices.map(([vx,vy])=>point(vx,vy,depth/2,tilt,yaw,scale)),back=vertices.map(([vx,vy])=>point(vx,vy,-depth/2,tilt,yaw,scale));
-      cells.push({front,back,z:front.reduce((s,q)=>s+q.z,0)/6});
+  function draw(time){
+    const isDark=root.dataset.theme==="dark",edge=isDark?"#9aa5a8":"#687478",glow=isDark?"rgba(255,157,75,":"rgba(226,112,43,";
+    ctx.clearRect(0,0,width,height);
+    const scale=Math.min(width/520,height/360)*1.05,tilt=.38+(pointer.active&&!coarsePointer?pointer.y*.025:0),yaw=-.18+(pointer.active&&!coarsePointer?pointer.x*.035:0);
+    const ox=(cols-1)*cell*1.5/2,oy=(rows-1)*cell*Math.sqrt(3)/2/2;
+    const project=(x,y,z)=>{
+      const xx=x*Math.cos(yaw)-z*Math.sin(yaw),zz=x*Math.sin(yaw)+z*Math.cos(yaw);
+      const yy=y*Math.cos(tilt)-zz*Math.sin(tilt),depth=y*Math.sin(tilt)+zz*Math.cos(tilt),perspective=900/(900+depth*scale*.55);
+      return {x:width*.5+xx*scale*perspective,y:height*.5+yy*scale*perspective,z:depth};
+    };
+    const sweep=(time%24000)/24000,active=Math.floor(sweep*apps.length),phase=sweep*apps.length%1,cells=[];
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+      const x=c*cell*1.5-ox+(r%2?cell*.75:0),y=r*cell*Math.sqrt(3)/2-oy;
+      const front=hex(x,y,cell*.86).map(p=>project(p.x,p.y,18)),back=hex(x,y,cell*.86).map(p=>project(p.x,p.y,-18));
+      const n=c/cols*.58+r/rows*.42,target=(active/apps.length+phase*.14)%1;
+      let delta=Math.abs(n-target);delta=Math.min(delta,1-delta);
+      cells.push({front,back,z:front.reduce((s,p)=>s+p.z,0)/6,lit:Math.max(0,1-delta*8)});
     }
     cells.sort((a,b)=>a.z-b.z);
-    cells.forEach(cell=>{
-      const f=cell.front,b=cell.back;
-      for(let k=0;k<6;k++){const n=(k+1)%6;if(p>.08)polygon([f[k],f[n],b[n],b[k]],"rgba(112,124,132,"+(p*(.16+(k%3)*.035))+")","rgba(75,83,88,"+(.12*p)+")",.7);}
-      if(p>.08){
-        const g=ctx.createLinearGradient(f[0].x,f[0].y,f[3].x,f[3].y);
-        g.addColorStop(0,"rgba(238,241,240,"+p+")");g.addColorStop(.48,"rgba(174,184,185,"+p+")");g.addColorStop(1,"rgba(112,124,128,"+p+")");
-        polygon(f,g,"rgba(85,96,101,"+(.72*p)+")",.85);
-        const inner=f.map(q=>({x:width*.52+(q.x-width*.52)*.83,y:height*.49+(q.y-height*.49)*.83}));
-        polygon(inner,"rgba(255,255,255,"+(.045*p)+")","rgba(255,255,255,"+(.34*p)+")",.65);
-      }
-      if(blueprint>.015){
-        polygon(f,null,"rgba(240,120,36,"+(.82*blueprint)+")",1.05);
-        ctx.beginPath();ctx.moveTo(f[0].x,f[0].y);ctx.lineTo(f[3].x,f[3].y);
-        ctx.strokeStyle="rgba(240,120,36,"+(.24*blueprint)+")";ctx.lineWidth=.55;ctx.stroke();
-      }
+    cells.forEach(({front:f,back:b,lit})=>{
+      for(let k=0;k<6;k++){const n=(k+1)%6;polygon([f[k],f[n],b[n],b[k]],isDark?"rgba(100,111,116,.42)":"rgba(105,117,121,.25)",isDark?"rgba(190,199,201,.24)":"rgba(78,89,93,.22)",.65);}
+      polygon(b,isDark?"#333a3d":"#c6cccd",isDark?"#778286":"#7b8588",.8);
+      polygon(f,isDark?"#596266":"#aeb7b8",isDark?"#a7b0b2":"#788286",.85);
+      const inner=f.map(p=>({x:width*.5+(p.x-width*.5)*.83,y:height*.5+(p.y-height*.5)*.83}));
+      polygon(inner,isDark?"rgba(25,29,31,.30)":"rgba(255,255,255,.22)",null);
+      if(lit>.08){ctx.save();ctx.shadowColor=glow+"1)";ctx.shadowBlur=7+lit*15;polygon(f,null,glow+(0.22+lit*.78)+")",.9+lit*1.5);ctx.restore();}
+      else polygon(f,null,edge,isDark?.55:.48);
     });
-    if(blueprint>.01){
-      ctx.save();ctx.strokeStyle="rgba(240,120,36,"+(.3*blueprint)+")";ctx.lineWidth=.7;ctx.setLineDash([3,7]);
-      ctx.beginPath();ctx.moveTo(width*.07,height*.87);ctx.lineTo(width*.93,height*.87);ctx.stroke();
-      ctx.beginPath();ctx.moveTo(width*.12,height*.14);ctx.lineTo(width*.12,height*.82);ctx.stroke();ctx.restore();
-    }
-    if(p>.2){
-      const glow=ctx.createRadialGradient(width*.52,height*.35,5,width*.52,height*.42,Math.max(width,height)*.62);
-      glow.addColorStop(0,"rgba(255,255,255,"+(.09*p)+")");glow.addColorStop(1,"rgba(255,255,255,0)");
-      ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
-    }
+    const anchors=[[.12,.19],[.50,.07],[.87,.19],[.91,.78],[.67,.91],[.31,.91],[.08,.70],[.50,.02]];
+    const lang=root.lang==="en"?"en":"uk";
+    apps.forEach((app,i)=>{
+      let d=Math.abs(i-(time%24000)/24000*apps.length);d=Math.min(d,apps.length-d);
+      const strength=Math.max(0,1-d*.9);if(strength<.025)return;
+      const x=Math.max(42,Math.min(width-42,width*anchors[i][0])),y=Math.max(30,Math.min(height-30,height*anchors[i][1]));
+      ctx.save();ctx.globalAlpha=.35+strength*.65;ctx.beginPath();ctx.arc(x,y,18+strength*2,0,Math.PI*2);
+      ctx.fillStyle=isDark?"rgba(28,32,34,.94)":"rgba(248,248,246,.96)";ctx.fill();ctx.strokeStyle=glow+(0.25+strength*.65)+")";ctx.lineWidth=1+strength;ctx.stroke();
+      ctx.font="19px system-ui, Apple Color Emoji, Segoe UI Emoji";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=isDark?"#f5f5f2":"#303638";ctx.fillText(app.icon,x,y+1);
+      ctx.font="700 8px Inter,Arial,sans-serif";ctx.fillStyle=isDark?"#e6e8e7":"#343b3d";ctx.fillText(app[lang],x,y+29);ctx.restore();
+    });
   }
-  function animate(now){
-    if(!startedAt)startedAt=now;progress=Math.min(1,(now-startedAt)/5200);draw(progress);
-    if(progress<1)raf=requestAnimationFrame(animate);else raf=0;
-  }
-  if(!reduceMotion)raf=requestAnimationFrame(animate);else draw(1);
-  if(!coarsePointer){
-    canvas.addEventListener("pointermove",event=>{
-      const rect=canvas.getBoundingClientRect();pointer={x:(event.clientX-rect.left)/rect.width-.5,y:(event.clientY-rect.top)/rect.height-.5,active:true};
-      if(!raf)draw(progress);
-    },{passive:true});
-    canvas.addEventListener("pointerleave",()=>{pointer.active=false;if(!raf)draw(progress);},{passive:true});
-  }
-  if("ResizeObserver" in window)new ResizeObserver(resize).observe(canvas.parentElement);
-  else window.addEventListener("resize",resize,{passive:true});
-  document.addEventListener("visibilitychange",()=>{
-    if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0;}
-    else if(!document.hidden&&progress<1&&!reduceMotion)raf=requestAnimationFrame(animate);
-  });
-  resize();
+  function resize(){const rect=canvas.getBoundingClientRect();width=Math.max(1,rect.width);height=Math.max(1,rect.height);dpr=Math.min(window.devicePixelRatio||1,coarsePointer?1.35:1.7);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw(elapsed);}
+  function animate(now){if(!startedAt)startedAt=now;elapsed=now-startedAt;draw(elapsed);raf=requestAnimationFrame(animate);}
+  if(!reduceMotion)raf=requestAnimationFrame(animate);else draw(0);
+  if(!coarsePointer){canvas.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();pointer={x:(e.clientX-r.left)/r.width-.5,y:(e.clientY-r.top)/r.height-.5,active:true};if(!raf)draw(elapsed);},{passive:true});canvas.addEventListener("pointerleave",()=>{pointer.active=false;if(!raf)draw(elapsed);},{passive:true});}
+  if("ResizeObserver"in window)new ResizeObserver(resize).observe(canvas.parentElement);else window.addEventListener("resize",resize,{passive:true});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0;}else if(!document.hidden&&!reduceMotion)raf=requestAnimationFrame(animate);});
+  themeButtons.forEach(b=>b.addEventListener("click",()=>requestAnimationFrame(()=>draw(elapsed))));resize();
 })();
