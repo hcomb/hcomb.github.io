@@ -238,19 +238,26 @@
       }
     }
     cells.sort((a, b) => a.z - b.z);
-    cells.forEach((cell) => drawHex(
-      cell.x, cell.y, cell.z, ay, ax, cell.pulse, cell.scan, t + cell.phase, cell.layer
-    ));
-
-    // One application pictogram briefly appears on the face reached by the light sweep.
+    // Keep the application highlight anchored to one central honeycomb cell.
     const iconStep = Math.floor(time / 1900) % 8;
     const iconPhase = (time % 1900) / 1900;
-    const iconFade = Math.min(1, iconPhase / .16, (1 - iconPhase) / .16);
-    const iconCol = Math.max(0, Math.min(cols - 1, Math.round((scanPosition + 1.1) / 2.2 * (cols - 1))));
-    const iconCell = cells.find((cell) => cell.row === 3 && cell.col === iconCol);
+    const iconFade = Math.max(0, Math.min(1, iconPhase / .16, (1 - iconPhase) / .16));
+    const iconCell = cells.find((cell) => cell.row === 3 && cell.col === 3);
+
+    cells.forEach((cell) => {
+      const isIconCell = cell.row === 3 && cell.col === 3;
+      const cellScan = isIconCell && iconFade > 0
+        ? Math.min(cell.scan, (1 - iconFade) * 1.35)
+        : cell.scan;
+      drawHex(
+        cell.x, cell.y, cell.z, ay, ax, cell.pulse, cellScan, t + cell.phase, cell.layer
+      );
+    });
+
+    // Larger pictograms appear one by one in the same central cell.
     if (iconCell && iconFade > 0) {
       const point = project(iconCell.x, iconCell.y, iconCell.z + depth / 2 + 1, ay, ax);
-      drawApplicationIcon(iconStep, point.x, point.y, iconFade, 1.05);
+      drawApplicationIcon(iconStep, point.x, point.y, iconFade, 1.65);
     }
 
   };
