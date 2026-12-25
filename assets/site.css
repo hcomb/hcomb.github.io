@@ -344,3 +344,23 @@ body{font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:
   border-left:2px solid #ff8a3d;
   text-shadow:0 1px 5px rgba(0,0,0,.85);
 }
+
+/* Homepage mobile: soften the transition from the animated hero to metrics. */
+@media(max-width:600px){
+  .hero{
+    background:linear-gradient(
+      to bottom,
+      #111 0%,
+      #111 calc(100% - 118px),
+      #f3f3f3 100%
+    );
+  }
+  .hero-grid{padding-bottom:12px}
+  .geometry-canvas{
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 68%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0%,#000 68%,transparent 100%);
+  }
+  :root[data-theme="dark"] .hero{
+    background:linear-gradient(to bottom,#111 0%,#111 calc(100% - 118px),#171717 100%);
+  }
+}
