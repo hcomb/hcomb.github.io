@@ -61,7 +61,7 @@
   const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
   let width = 1, height = 1, dpr = 1, raf = 0, last = 0;
   let pointer = { x: 0, y: 0, active: false };
-  const cols = 8, rows = 7, radius = 28, depth = 24, layers = 3;
+  const cols = 8, rows = 7, radius = 28, depth = 24, layers = 1;
   const particles = Array.from({ length: 34 }, (_, i) => ({
     x: ((i * 47) % 101) / 100,
     y: ((i * 71 + 13) % 97) / 100,
@@ -174,13 +174,13 @@
     for (let layer = layers - 1; layer >= 0; layer--) {
       for (let row = 0; row < rows; row++) {
         for (let col = 0; col < cols; col++) {
-          const x = col * spacingX - offsetX + (row % 2 ? spacingX / 2 : 0) + (layer - 1) * 10;
-          const y = row * spacingY - offsetY + (layer - 1) * 5;
+          const x = col * spacingX - offsetX + (row % 2 ? spacingX / 2 : 0) + (layer - (layers - 1) / 2) * 10;
+          const y = row * spacingY - offsetY + (layer - (layers - 1) / 2) * 5;
           const phase = row * .8 + col * .62 + layer * .9;
           const wave = Math.sin(t * 2.1 + phase);
           const scan = x / (cols * spacingX * .5) - scanPosition;
           cells.push({
-            x, y, z: wave * 10 + (layer - 1) * 34,
+            x, y, z: wave * 10 + (layer - (layers - 1) / 2) * 34,
             pulse: 1 + wave * .035,
             phase, scan, layer
           });
@@ -191,34 +191,6 @@
     cells.forEach((cell) => drawHex(
       cell.x, cell.y, cell.z, ay, ax, cell.pulse, cell.scan, t + cell.phase, cell.layer
     ));
-
-    // Sparse floating particles add scale without competing with the product.
-    particles.forEach((p) => {
-      const drift = reduceMotion ? 0 : Math.sin(t * 1.5 + p.phase) * 3;
-      const x = p.x * width + drift;
-      const y = p.y * height + Math.cos(t + p.phase) * 3;
-      const alpha = .12 + (Math.sin(t * 2 + p.phase) + 1) * .08;
-      ctx.beginPath();
-      ctx.arc(x, y, p.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255,165,112,${alpha})`;
-      ctx.fill();
-    });
-
-    // Technical datum line and registration marks.
-    ctx.strokeStyle = "rgba(255,145,77,.27)";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(width * .08, height * .88);
-    ctx.lineTo(width * .92, height * .88);
-    ctx.stroke();
-    for (let i = 0; i < 9; i++) {
-      const x = width * (.08 + i * .105);
-      ctx.beginPath();
-      ctx.moveTo(x, height * .88 - 3);
-      ctx.lineTo(x, height * .88 + 3);
-      ctx.stroke();
-    }
-  };
 
   const animate = (now) => {
     if (now - last > 32) { draw(now); last = now; }
