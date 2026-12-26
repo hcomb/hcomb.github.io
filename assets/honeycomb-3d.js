@@ -22,8 +22,18 @@
   const camera = new THREE.PerspectiveCamera(38, width() / height(), 0.1, 200);
   camera.position.set(6.2, 5.4, 8.5);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  } catch (e) {
+    console.warn("3D honeycomb: WebGL is unavailable", e);
+    mount.classList.add("is-fallback");
+    mount.textContent = document.documentElement.lang === "uk"
+      ? "3D-перегляд недоступний у цьому браузері."
+      : "3D preview is unavailable in this browser.";
+    return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(width(), height(), false);
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -113,7 +123,7 @@
   group.rotation.y = -0.45;
 
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
+  controls.enableDamping = !reduceMotion;
   controls.dampingFactor = 0.08;
   controls.minDistance = 5;
   controls.maxDistance = 16;
@@ -140,9 +150,26 @@
     idleTimer = setTimeout(() => { if (!reduceMotion) controls.autoRotate = true; }, 3500);
   });
 
-  let raf = 0, t0 = performance.now(), t = 0;
+  let raf = 0, t0 = performance.now(), t = 0, lastFrame = 0;
+  let inViewport = true;
+  const canRender = () => !document.hidden && inViewport;
+  function stopLoop() {
+    if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+  }
+  function startLoop() {
+    if (!reduceMotion && !raf && canRender()) raf = requestAnimationFrame(frame);
+  }
   function frame(now) {
-    raf = requestAnimationFrame(frame);
+    raf = 0;
+    if (!canRender()) return;
+    // Cap rendering at 30 fps: the model remains smooth while using less CPU/GPU.
+    if (now - lastFrame < 1000 / 30) {
+      startLoop();
+      return;
+    }
     const dt = Math.min(0.05, (now - t0) / 1000);
     t0 = now;
     t += dt;
@@ -156,21 +183,43 @@
     }
     controls.update();
     renderer.render(scene, camera);
+    lastFrame = now;
+    startLoop();
   }
-  raf = requestAnimationFrame(frame);
+  renderer.render(scene, camera);
+  startLoop();
+  if (reduceMotion) {
+    controls.addEventListener("change", () => renderer.render(scene, camera));
+  }
 
   const onResize = () => {
     const w = width(), h = height();
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
+    if (reduceMotion || !canRender()) renderer.render(scene, camera);
   };
   if ("ResizeObserver" in window) new ResizeObserver(onResize).observe(mount);
   else window.addEventListener("resize", onResize, { passive: true });
 
+  if ("IntersectionObserver" in window) {
+    const visibilityObserver = new IntersectionObserver((entries) => {
+      inViewport = entries.some((entry) => entry.isIntersecting);
+      if (inViewport) {
+        t0 = performance.now();
+        startLoop();
+      } else {
+        stopLoop();
+      }
+    }, { threshold: 0.01 });
+    visibilityObserver.observe(mount);
+  }
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) cancelAnimationFrame(raf);
-    else { t0 = performance.now(); raf = requestAnimationFrame(frame); }
+    if (document.hidden) stopLoop();
+    else {
+      t0 = performance.now();
+      startLoop();
+    }
   });
 
   mount.classList.add("is-ready");
