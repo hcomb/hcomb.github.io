@@ -49,14 +49,14 @@
    [["hc-length",vL],["hc-height",vH],["hc-qty",vQ]].forEach(x=>root.querySelector("#"+x[0])?.setAttribute("aria-invalid",String(!x[1])));
    if(!vL||!vH||!vQ){out.innerHTML=result(T.area,"—","м²")+result(T.volume,"—","м³");root.dataset.summary="";const n=root.querySelector("#hc-note");n.textContent=!vH?T.heightError:!vL?T.lengthError:T.qtyError;return;}
    const N=Math.ceil(L/(.87*C)),actual=N*.87*C,diff=actual-L,area=.5*H/1000*Q,volume=area*actual/1000;
-   html=result(T.sheetsCalc,fmt(N,0),"листів")+result(T.actualLength,fmt(actual,2),"мм")+result(T.difference,fmt(diff,2),"мм")+result(T.area,fmt(area,4),"м²")+result(T.volume,fmt(volume,5),"м³");
+   html=result(T.sheetsCalc,fmt(N,0),"листів")+result(T.area,fmt(area,4),"м²")+result(T.volume,fmt(volume,5),"м³");
    summary=T.material+": "+T.al+"\n"+T.format+": "+T.panels+"\n"+T.alloy+": "+s.alloy+"\n"+T.cell+": "+s.cell+" мм\n"+T.foil+": "+s.foil+" мм\n"+T.perforation+": "+(s.perforation?T.yes:T.no)+"\n"+T.oxidation+": "+(s.oxidation?T.yes:T.no)+"\n"+T.height+": "+H+" мм\n"+T.length+": "+L+" мм\n"+T.sheetsCalc+": "+N+"\n"+T.actualLength+": "+fmt(actual,2)+" мм\n"+T.quantity+": "+Q+"\n"+T.area+": "+fmt(area,4)+" м²\n"+T.volume+": "+fmt(volume,5)+" м³";
   }else if(material==="al"){
    const P=Number(s.packs),S=Number(s.sheets),vP=Number.isInteger(P)&&P>0,vS=Number.isInteger(S)&&S>0;
    root.querySelector("#hc-packs")?.setAttribute("aria-invalid",String(!vP));root.querySelector("#hc-sheets")?.setAttribute("aria-invalid",String(!vS));
    if(!vP||!vS){out.innerHTML=result(T.area,"—","м²")+result(T.volume,"—","м³");root.dataset.summary="";root.querySelector("#hc-note").textContent=!vS?T.sheetsError:T.qtyError;return;}
-   const area=.64*.48*P;html=result(T.area,fmt(area,4),"м²")+result(T.volume,"—",T.notCalc);note=T.packageNote;
-   summary=T.material+": "+T.al+"\n"+T.format+": "+T.packs+"\n"+T.alloy+": "+s.alloy+"\n"+T.cell+": "+s.cell+" мм\n"+T.foil+": "+s.foil+" мм\n"+T.perforation+": "+(s.perforation?T.yes:T.no)+"\n"+T.oxidation+": "+(s.oxidation?T.yes:T.no)+"\n"+T.packCount+": "+P+"\n"+T.sheets+": "+S+"\n"+T.packageSize+": 640 × 480 мм\n"+T.area+": "+fmt(area,4)+" м²\n"+T.volume+": "+T.notCalc+" — "+T.packageNote;
+   html=result(T.volume,"—",T.notCalc);note=T.packageNote;
+   summary=T.material+": "+T.al+"\n"+T.format+": "+T.packs+"\n"+T.alloy+": "+s.alloy+"\n"+T.cell+": "+s.cell+" мм\n"+T.foil+": "+s.foil+" мм\n"+T.perforation+": "+(s.perforation?T.yes:T.no)+"\n"+T.oxidation+": "+(s.oxidation?T.yes:T.no)+"\n"+T.packCount+": "+P+"\n"+T.sheets+": "+S+"\n"+T.packageSize+": 640 × 480 мм\n"+T.volume+": "+T.notCalc+" — "+T.packageNote;
   }else{
    const H=Number(s.nHeight),Q=Number(s.nQty),C=Number(s.nCell),vH=H>=3&&H<=100,vQ=Number.isInteger(Q)&&Q>0;
    root.querySelector("#hc-n-height")?.setAttribute("aria-invalid",String(!vH));root.querySelector("#hc-n-qty")?.setAttribute("aria-invalid",String(!vQ));
