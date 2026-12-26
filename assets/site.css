@@ -1029,3 +1029,7 @@ a.lang:hover{
     top: 78px;
   }
 }
+
+
+/* Accessible 3D fallback when WebGL is unavailable */
+.geometry-stage [data-honeycomb-3d].is-fallback{display:grid;place-items:center;padding:24px;color:#c8c8c8;text-align:center;font-size:13px;line-height:1.6}
