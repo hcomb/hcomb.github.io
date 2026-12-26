@@ -47,37 +47,40 @@
   });
 })();
 
-/* Runtime: replace 2D canvas with interactive Three.js honeycomb */
+/* Runtime: load the interactive 3D model only when its stage approaches the viewport. */
 (() => {
-  if (!document.querySelector('script[type="importmap"]')) {
-    const map = document.createElement("script");
-    map.type = "importmap";
-    map.textContent = JSON.stringify({
-      imports: {
-        three: "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-      }
-    });
-    document.head.appendChild(map);
-  }
-
   const stage = document.querySelector(".geometry-stage");
   if (!stage) return;
-  let mount = stage.querySelector("[data-honeycomb-3d]");
-  if (!mount) {
-    const old = stage.querySelector("[data-honeycomb-canvas], canvas.geometry-canvas");
-    mount = document.createElement("div");
-    mount.setAttribute("data-honeycomb-3d", "");
-    mount.setAttribute("role", "img");
-    mount.setAttribute("aria-label", "Interactive 3D honeycomb model");
-    if (old) old.replaceWith(mount);
-    else stage.insertBefore(mount, stage.firstChild);
+  const mount = stage.querySelector("[data-honeycomb-3d]");
+  if (!mount || [...document.scripts].some((s) => (s.src || "").includes("honeycomb-3d"))) return;
+
+  const load3d = () => {
+    if (mount.dataset.loading === "true" || mount.dataset.loaded === "true") return;
+    mount.dataset.loading = "true";
+    const s = document.createElement("script");
+    s.type = "module";
+    s.src = "/assets/honeycomb-3d.js?v=stage2-20261226-1";
+    s.onload = () => { mount.dataset.loaded = "true"; };
+    s.onerror = () => {
+      mount.classList.add("is-fallback");
+      mount.textContent = document.documentElement.lang === "uk"
+        ? "3D-перегляд тимчасово недоступний."
+        : "3D preview is temporarily unavailable.";
+    };
+    document.body.appendChild(s);
+  };
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        load3d();
+      }
+    }, { rootMargin: "180px 0px", threshold: 0.01 });
+    observer.observe(stage);
+  } else {
+    load3d();
   }
-  if ([...document.scripts].some((s) => (s.src || "").includes("honeycomb-3d"))) return;
-  const s = document.createElement("script");
-  s.type = "module";
-  s.src = "/assets/honeycomb-3d.js?v=maintenance-20261226-1";
-  document.body.appendChild(s);
 })();
 
 (() => {
