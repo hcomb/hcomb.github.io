@@ -63,9 +63,6 @@ section{padding:88px 0}.section-head{max-width:740px;margin-bottom:42px}.section
  .product-grid{grid-template-columns:1fr}
  .product-card{min-height:0}
 }
-@media(prefers-reduced-motion:reduce){
- 
-}
 
 /* Refined identity, typography and contact area */
 body{font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:400;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
