@@ -48,7 +48,7 @@ The site is static HTML/CSS/JavaScript and has no build step. The homepage's int
 
 - Removed 1,434 bytes of confirmed obsolete CSS, including the former `.brand-mark`, `.hex-graphic`, `.visual-note` and `.geometry-canvas` presentation rules, unused `.box-motion` / `.furniture-motion` animation rules and keyframes, and the obsolete `.nav.is-open` alias. The active `.nav.open` menu behaviour remains. Also removed an unused canvas style and unused page-state classes (`js-ready`, `is-loaded`) that had no matching stylesheet rules.
 - Removed 490 bytes of JavaScript that redundantly forced material-page heading and intro colours already defined by the stylesheet.
-- Removed unused Three.js import maps from both homepages. The 3D module imports Three.js and OrbitControls directly by URL, so these maps were not used.
+- Verified and retained the Three.js import maps on both homepages: the 3D module loads its modules by URL, while OrbitControls internally resolves the bare `three` specifier through the import map.
 - Updated CSS and JavaScript cache identifiers consistently across all 18 HTML pages to `stage3-20261226-1`.
 - No page copy, material data, images, PDFs, SEO metadata, or approved visual direction was changed.
 
