@@ -71,3 +71,22 @@ Fixed on the stage 2 branch:
 - Hover rows use a subtle warm dark surface and white text.
 - Light-theme table styling is unchanged.
 - CSS cache version was bumped to `stage2-20261226-2` across all 18 HTML pages to ensure browsers request the corrected stylesheet.
+
+
+## Follow-up fix — horizontal scrolling of technical tables on phones
+
+A second mobile defect was reported: users could not reach all columns in the mechanical-property tables.
+
+Root cause identified in the stylesheet:
+- Material detail content is laid out as a CSS grid.
+- The table wrapper was a grid item without an explicit zero minimum width, so its intrinsic table width could force the grid track wider than the phone viewport.
+- An earlier material-page rule also set `overflow: hidden`, which could override the intended horizontal scrolling behaviour.
+
+Fix prepared on `fix/mobile-table-scroll-2026-12-26`:
+- At widths up to 760 px, the material content grid now uses `minmax(0, 1fr)`.
+- The table wrapper explicitly uses `min-width: 0`, `width: 100%`, `max-width: 100%`, and horizontal auto overflow.
+- The table retains a 700 px minimum width so all technical columns remain readable and can be swiped horizontally.
+- Touch momentum scrolling and contained horizontal overscroll are enabled.
+- The CSS cache identifier was bumped from `stage2-20261226-2` to `stage2-20261226-3` on all 18 Ukrainian and English HTML pages.
+
+Repository-source checks confirm the override and cache references are present. Physical iOS Safari / Android Chrome touch testing is still required before claiming the behaviour is verified on devices.
