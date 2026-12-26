@@ -1,0 +1,80 @@
+# Repository status and QA
+
+Last reviewed: 2026-12-26  
+Production branch: `main`  
+Reviewed production commit: `899baaa426d76610c9dfee7a4af92ce32b530417`
+
+This document describes the current repository state. It replaces the dated maintenance and mobile-QA snapshots previously stored in this folder.
+
+## Project structure
+
+- `index.html`, `pages/` — Ukrainian homepage and seven internal pages.
+- `en/index.html`, `en/pages/` — English equivalents.
+- `assets/site.css` — shared responsive styles, themes, navigation and page components.
+- `assets/site.js` — theme preference, mobile navigation, reveal effects and lazy loading of the homepage 3D module.
+- `assets/honeycomb-3d.js` — interactive Three.js honeycomb model.
+- `assets/hcomb-logo.svg`, `favicon.svg` — brand assets.
+- `assets/cell-*.jpg` — material photographs.
+- `assets/Honeycomb_ua.pdf`, `assets/Honeycomb_en.pdf` — downloadable company presentations.
+- `robots.txt`, `sitemap.xml` — search-engine discovery.
+- `README.md` — repository overview and publishing instructions.
+
+The site is static HTML/CSS/JavaScript and has no build step. The homepage's interactive 3D feature loads Three.js and OrbitControls from jsDelivr at runtime; the rest of the site does not need that 3D module.
+
+## Implemented maintenance and performance work
+
+### Shared assets and loading
+- Shared styling is maintained in one local stylesheet; the former remote base-CSS import was removed.
+- CSS cache identifier on all 18 HTML pages: `stage2-20261226-3`.
+- The site JavaScript and lazy-loaded 3D module retain `stage2-20261226-1`; these are separate assets and were not changed by the later CSS-only table fixes.
+- The homepage 3D module is loaded when its stage approaches the viewport (180 px root margin), rather than eagerly at page load.
+- 3D rendering is capped at 24 fps on narrow screens and 30 fps elsewhere. Maximum device pixel ratio is 1.15 on narrow screens and 1.5 elsewhere.
+- Rendering pauses when the model is outside the viewport or the browser tab is hidden. Reduced-motion preferences are respected.
+- A text fallback is shown if the module, CDN imports, or WebGL cannot load.
+
+### Responsive layout and interaction
+- Mobile navigation supports bounded scrolling and closes after link selection, Escape, or an outside click.
+- Navigation controls expose `aria-controls` and `aria-expanded`.
+- Compact header and touch-target adjustments support narrow screens down to 320 px.
+- Wide technical tables can scroll horizontally on touch devices. The mobile material grid uses `minmax(0, 1fr)`; the table wrapper has `min-width: 0` and contained horizontal scrolling.
+- Keyboard focus styling is visible; hover-lift effects are disabled on devices without hover capability.
+
+### Theme and technical tables
+- Dark-theme material tables use light text, dark row surfaces and visible separators.
+- The light-theme table appearance is preserved.
+- The mobile table-scroll correction keeps the table readable at its intrinsic width while allowing horizontal swiping.
+
+## SEO and page metadata
+
+- The repository contains 18 HTML pages: nine Ukrainian/English page pairs.
+- Each page has its own title and meta description, canonical URL, and the three language alternates: `uk`, `en`, and `x-default`.
+- Open Graph and Twitter descriptions are page-specific and aligned with the corresponding page topic.
+- `sitemap.xml` lists all 18 page URLs and their language alternatives.
+- `robots.txt` points to the sitemap.
+
+Descriptions should remain factual and should not promise technical properties or manufacturing capabilities that are not supported by current controlled product specifications.
+
+## Repository-level checks completed
+
+- Reviewed all 18 HTML documents and confirmed their page-level metadata and language-alternate structure.
+- Confirmed the sitemap's 18 URLs correspond to repository pages.
+- Checked shared asset references, CSS/JavaScript version references, and the lazy-load path for the 3D module.
+- Inspected the responsive table, theme, navigation, and reduced-motion implementation in the source.
+- Confirmed the local stylesheet no longer imports a remote base stylesheet.
+
+These are source/repository checks, not a substitute for browser testing.
+
+## Not yet verified in a real browser or on a device
+
+- Lighthouse/PageSpeed and Core Web Vitals (LCP, CLS, INP).
+- Actual transfer sizes, network waterfall and CDN reliability under real network conditions.
+- Visual checks at representative mobile, tablet and desktop viewport widths.
+- iOS Safari and Android Chrome behaviour, including mobile navigation and horizontal table scrolling.
+- 3D interaction, GPU/thermal load and WebGL fallback on physical devices.
+- Production deployment completion after the latest commit.
+
+Do not report these measurements or device checks as passed until they have actually been run.
+
+## Visual direction to preserve
+
+Keep the existing engineering-focused Honeycomb Structures identity, graphite/white surfaces, orange accent, technical illustrations, material-page composition and interactive honeycomb model. Maintenance work should improve reliability and usability without redesigning the approved visual direction.
