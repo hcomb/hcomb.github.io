@@ -44,6 +44,16 @@ The site is static HTML/CSS/JavaScript and has no build step. The homepage's int
 - The light-theme table appearance is preserved.
 - The mobile table-scroll correction keeps the table readable at its intrinsic width while allowing horizontal swiping.
 
+## Source cleanup completed on 2026-12-26
+
+- Removed 1,405 bytes of confirmed obsolete CSS, including the former `.brand-mark`, `.hex-graphic`, `.visual-note` and `.geometry-canvas` presentation rules, unused `.box-motion` / `.furniture-motion` animation rules and keyframes, and the obsolete `.nav.is-open` alias. The active `.nav.open` menu behaviour remains.
+- Removed 362 bytes of JavaScript that redundantly forced material-page heading and intro colours already defined by the stylesheet.
+- Removed unused Three.js import maps from both homepages. The 3D module imports Three.js and OrbitControls directly by URL, so these maps were not used.
+- Updated CSS and JavaScript cache identifiers consistently across all 18 HTML pages to `stage3-20261226-1`.
+- No page copy, material data, images, PDFs, SEO metadata, or approved visual direction was changed.
+
+The stylesheet still contains historical cascade layers and repeated selector definitions. They were not broadly flattened in this pass because the site has not yet had a full visual regression run across browsers and device sizes. A larger CSS consolidation should follow measured browser testing, not a blind minification or selector merge.
+
 ## SEO and page metadata
 
 - The repository contains 18 HTML pages: nine Ukrainian/English page pairs.
