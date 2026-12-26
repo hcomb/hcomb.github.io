@@ -56,7 +56,7 @@
    root.querySelector("#hc-packs")?.setAttribute("aria-invalid",String(!vP));root.querySelector("#hc-sheets")?.setAttribute("aria-invalid",String(!vS));
    if(!vP||!vS){out.innerHTML=result(T.area,"—","м²")+result(T.volume,"—","м³");root.dataset.summary="";root.querySelector("#hc-note").textContent=!vS?T.sheetsError:T.qtyError;return;}
    html=result(T.area,"—",T.notCalc)+result(T.volume,"—",T.notCalc);note=T.packageNote;
-   summary=T.material+": "+T.al+"\n"+T.format+": "+T.packs+"\n"+T.alloy+": "+s.alloy+"\n"+T.cell+": "+s.cell+" мм\n"+T.foil+": "+s.foil+" мм\n"+T.perforation+": "+(s.perforation?T.yes:T.no)+"\n"+T.oxidation+": "+(s.oxidation?T.yes:T.no)+"\n"+T.packCount+": "+P+"\n"+T.sheets+": "+S+"\n"+T.packageSize+": 640 × 480 мм\n"+T.volume+": "+T.notCalc+" — "+T.packageNote;
+   summary=T.material+": "+T.al+"\n"+T.format+": "+T.packs+"\n"+T.alloy+": "+s.alloy+"\n"+T.cell+": "+s.cell+" мм\n"+T.foil+": "+s.foil+" мм\n"+T.perforation+": "+(s.perforation?T.yes:T.no)+"\n"+T.oxidation+": "+(s.oxidation?T.yes:T.no)+"\n"+T.packCount+": "+P+"\n"+T.sheets+": "+S+"\n"+T.packageSize+": 640 × 480 мм\n"+T.area+": "+T.notCalc+"\n"+T.volume+": "+T.notCalc+" — "+T.packageNote;
   }else{
    const H=Number(s.nHeight),Q=Number(s.nQty),C=Number(s.nCell),vH=H>=3&&H<=100,vQ=Number.isInteger(Q)&&Q>0;
    root.querySelector("#hc-n-height")?.setAttribute("aria-invalid",String(!vH));root.querySelector("#hc-n-qty")?.setAttribute("aria-invalid",String(!vQ));
