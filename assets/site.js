@@ -97,15 +97,6 @@
   }
 })();
 
-(() => {
-  document.querySelectorAll("body.material-page .material h1").forEach((el) => {
-    el.style.setProperty("color", "#fff", "important");
-    el.style.setProperty("opacity", "1", "important");
-  });
-  document.querySelectorAll("body.material-page .material-intro").forEach((el) => {
-    el.style.setProperty("color", "#c8c8c8", "important");
-  });
-})();
 
 (() => {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -138,7 +129,4 @@
     els.forEach((el) => io.observe(el));
   } else {
     els.forEach((el) => el.classList.add("is-visible"));
-  }
-  document.documentElement.classList.add("js-ready");
-  requestAnimationFrame(() => document.body.classList.add("is-loaded"));
-})();
+  }})();
