@@ -53,6 +53,30 @@ The site is static HTML/CSS/JavaScript and has no build step. The homepage's int
 
 The stylesheet still contains historical cascade layers and repeated selector definitions. They were not broadly flattened in this pass because the site has not yet had a full visual regression run across browsers and device sizes. A larger CSS consolidation should follow measured browser testing, not a blind minification or selector merge.
 
+
+## CSS cascade audit — 2026-12-26
+
+A focused source audit was performed against `main` before attempting broader stylesheet consolidation.
+
+- `assets/site.css` is approximately 59 KB (59,068 characters) and 1,101 lines at the time of review.
+- A lightweight structural scan identified 637 CSS rules, 401 distinct selector strings, and 110 selectors defined more than once. Ninety-seven selector/context combinations have multiple rule blocks. These counts describe source structure; they are not performance or browser-rendering measurements.
+- The highest-repeat areas include the header and brand, navigation, hero layout, product cards, geometry stage, material-detail layout, and responsive breakpoints.
+- Several repeated declarations are deliberate cascade overrides from successive visual refinements. In particular, material-detail pages contain layered layout, typography, photo, benefit-card, and table rules; light/dark theme rules also intentionally override shared components.
+- Mobile navigation has multiple breakpoint overrides. Its final header offsets and bounded scrolling behaviour must be preserved when consolidating rules.
+- The Ukrainian and English homepages both load the shared `assets/site.css`; language-specific content remains in the HTML.
+
+### Safe change made in this audit stage
+
+- Removed one empty `@media(prefers-reduced-motion:reduce)` block. It contained no declarations and therefore had no effect on rendering or accessibility behaviour. Existing non-empty reduced-motion rules remain untouched.
+- No selector groups were merged, no visual values were changed, and no page markup or content was changed.
+
+### Next CSS maintenance steps
+
+1. Consolidate only clearly equivalent declarations after preserving the final cascade values and breakpoint behaviour.
+2. Treat material-detail layout and theme-specific rules as a separate high-risk group; do not flatten them without visual comparison.
+3. After each isolated change, compare the homepage and at least one material page in light and dark themes at desktop and mobile widths. The user's mobile visual confirmation applies to the pre-audit deployed version; it does not verify this new source change.
+4. Do not claim browser, Lighthouse, Core Web Vitals, or physical-device checks unless they are actually performed.
+
 ## SEO and page metadata
 
 - The repository contains 18 HTML pages: nine Ukrainian/English page pairs.
