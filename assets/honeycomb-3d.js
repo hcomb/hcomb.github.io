@@ -199,6 +199,8 @@
 
   const onResize = () => {
     const w = width(), h = height();
+    const mobileDpr = window.matchMedia("(max-width: 600px)").matches ? 1.15 : 1.5;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileDpr));
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
