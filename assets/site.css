@@ -1065,3 +1065,20 @@ a.lang:hover{
   .btn:hover, .product-card:hover, .application-card:hover, .benefit:hover { transform: none; }
 }
 :where(a, button, [tabindex]):focus-visible { outline: 3px solid var(--accent-bright); outline-offset: 3px; }
+
+
+/* Dark theme: technical-property tables need light body text on the dark surface. */
+:root[data-theme="dark"] body.material-page .table-wrap tbody td {
+  color: #d6d6d6 !important;
+  border-bottom-color: #3b3b3b;
+}
+:root[data-theme="dark"] body.material-page .table-wrap tbody tr,
+:root[data-theme="dark"] body.material-page .table-wrap tbody tr:nth-child(even) {
+  background: #1d1d1d;
+}
+:root[data-theme="dark"] body.material-page .table-wrap tbody tr:hover {
+  background: #30251f;
+}
+:root[data-theme="dark"] body.material-page .table-wrap tbody tr:hover td {
+  color: #ffffff !important;
+}
