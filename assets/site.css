@@ -1073,3 +1073,8 @@ a.lang:hover{
     min-width: 700px;
   }
 }
+
+
+/* Lighthouse contrast: retain the orange accent while making small links readable on light surfaces. */
+:root[data-theme="light"] .link-arrow,
+:root[data-theme="light"] .nav a[aria-current="page"] { color: #B34E0B; }

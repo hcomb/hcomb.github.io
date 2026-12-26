@@ -73,7 +73,7 @@
     mount.dataset.loading = "true";
     const s = document.createElement("script");
     s.type = "module";
-    s.src = "/assets/honeycomb-3d.js?v=stage2-20261226-1";
+    s.src = "/assets/honeycomb-3d.js?v=stage3-20261226-1";
     s.onload = () => { mount.dataset.loaded = "true"; };
     s.onerror = () => {
       mount.classList.add("is-fallback");
