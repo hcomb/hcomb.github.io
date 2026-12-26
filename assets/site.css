@@ -84,16 +84,8 @@ body{font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:
 .foot .brand{font-size:15px}
 .foot .brand-logo{width:38px;height:43px}
 @media(max-width:920px){
- .site-header{height:88px}
- .nav{top:88px}
- .brand{font-size:16px}
- .brand-logo{width:46px;height:52px}
 }
 @media(max-width:600px){
- .site-header{height:78px}
- .nav{top:78px}
- .brand{font-size:14px;gap:10px}
- .brand-logo{width:39px;height:45px}
  .brand small{font-size:8px}
  .btn{padding:13px 17px;font-size:11px}
  .contact-card{padding:16px 19px}
