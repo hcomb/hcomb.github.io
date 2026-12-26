@@ -10,8 +10,8 @@ This document describes the current repository state. It replaces the dated main
 
 - `index.html`, `pages/` — Ukrainian homepage and seven internal pages.
 - `en/index.html`, `en/pages/` — English equivalents.
-- `assets/site.css` — shared responsive styles, themes, navigation and page components.
-- `assets/site.js` — theme preference, mobile navigation, reveal effects and lazy loading of the homepage 3D module.
+- `assets/site.css` — shared responsive styles, themes, navigation and page components (cache identifier `stage3-20261226-1`).
+- `assets/site.js` — theme preference, mobile navigation, reveal effects and lazy loading of the homepage 3D module (cache identifier `stage3-20261226-1`).
 - `assets/honeycomb-3d.js` — interactive Three.js honeycomb model.
 - `assets/hcomb-logo.svg`, `favicon.svg` — brand assets.
 - `assets/cell-*.jpg` — material photographs.
@@ -25,8 +25,7 @@ The site is static HTML/CSS/JavaScript and has no build step. The homepage's int
 
 ### Shared assets and loading
 - Shared styling is maintained in one local stylesheet; the former remote base-CSS import was removed.
-- CSS cache identifier on all 18 HTML pages: `stage2-20261226-3`.
-- The site JavaScript and lazy-loaded 3D module retain `stage2-20261226-1`; these are separate assets and were not changed by the later CSS-only table fixes.
+- The lazy-loaded 3D module retains cache identifier `stage2-20261226-1`; it was not modified in this cleanup.
 - The homepage 3D module is loaded when its stage approaches the viewport (180 px root margin), rather than eagerly at page load.
 - 3D rendering is capped at 24 fps on narrow screens and 30 fps elsewhere. Maximum device pixel ratio is 1.15 on narrow screens and 1.5 elsewhere.
 - Rendering pauses when the model is outside the viewport or the browser tab is hidden. Reduced-motion preferences are respected.
