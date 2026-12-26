@@ -2,7 +2,7 @@
 
 Last reviewed: 2026-12-26  
 Production branch: `main`  
-Reviewed production commit: `4e4a2cfa9949becacce752dc9b64e26851f7ab22`
+Reviewed production commit: `d66d83f870b2a6e344b543272707a7348c1a95f2`
 
 This document describes the current repository state. It replaces the dated maintenance and mobile-QA snapshots previously stored in this folder.
 
@@ -92,6 +92,9 @@ Descriptions should remain factual and should not promise technical properties o
 - Reviewed all 18 HTML documents and confirmed their page-level metadata and language-alternate structure.
 - Confirmed the sitemap's 18 URLs correspond to repository pages.
 - Checked shared asset references, CSS/JavaScript version references, and the lazy-load path for the 3D module.
+- Re-audited all 18 page titles, descriptions, canonical URLs, Open Graph titles/descriptions, `uk`/`en` alternates, single-H1 structure, and consistent `stage5-20261226-1` asset references.
+- Confirmed the existing Google Search Console verification meta tag is present on both language homepages.
+- Confirmed GitHub Pages deployment for production commit `d66d83f870b2a6e344b543272707a7348c1a95f2` completed successfully (workflow run `51954004745`; build and deploy jobs succeeded).
 - Inspected the responsive table, theme, navigation, and reduced-motion implementation in the source.
 - Confirmed the local stylesheet no longer imports a remote base stylesheet.
 
@@ -104,7 +107,7 @@ These are source/repository checks, not a substitute for browser testing.
 - Visual checks at representative mobile, tablet and desktop viewport widths.
 - iOS Safari and Android Chrome behaviour, including mobile navigation and horizontal table scrolling.
 - 3D interaction, GPU/thermal load and WebGL fallback on physical devices.
-- Production deployment completion after the latest commit.
+- A direct live-browser visual and HTTP check of the deployed pages was not performed in this maintenance pass.
 
 Do not report these measurements or device checks as passed until they have actually been run.
 
@@ -134,6 +137,6 @@ Reviewed the shared logo/header styling and the repeated header/footer markup ac
 
 ### Next steps
 
-1. Continue with other isolated, demonstrably redundant shared-component declarations.
+1. Run a browser-based visual check of the deployed homepage and one material-detail page in both themes and at mobile/desktop widths.
 2. Keep the UA/EN page pairs aligned while preserving language-specific labels and paths.
-3. Verify the live GitHub Pages deployment separately; a merged source change or successful static check does not itself prove publication.
+3. In Google Search Console, complete ownership verification and submit `https://hcomb.github.io/sitemap.xml`.
