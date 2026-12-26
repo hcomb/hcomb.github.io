@@ -2,7 +2,7 @@
 
 Last reviewed: 2026-12-26  
 Production branch: `main`  
-Reviewed production commit: `899baaa426d76610c9dfee7a4af92ce32b530417`
+Reviewed production commit: `4e4a2cfa9949becacce752dc9b64e26851f7ab22`
 
 This document describes the current repository state. It replaces the dated maintenance and mobile-QA snapshots previously stored in this folder.
 
@@ -10,8 +10,8 @@ This document describes the current repository state. It replaces the dated main
 
 - `index.html`, `pages/` — Ukrainian homepage and seven internal pages.
 - `en/index.html`, `en/pages/` — English equivalents.
-- `assets/site.css` — shared responsive styles, themes, navigation and page components (cache identifier `stage3-20261226-1`).
-- `assets/site.js` — theme preference, mobile navigation, reveal effects and lazy loading of the homepage 3D module (cache identifier `stage3-20261226-1`).
+- `assets/site.css` — shared responsive styles, themes, navigation and page components (cache identifier `stage4-20261226-1`).
+- `assets/site.js` — theme preference, mobile navigation, reveal effects and lazy loading of the homepage 3D module (cache identifier `stage4-20261226-1`).
 - `assets/honeycomb-3d.js` — interactive Three.js honeycomb model.
 - `assets/hcomb-logo.svg`, `favicon.svg` — brand assets.
 - `assets/cell-*.jpg` — material photographs.
@@ -119,3 +119,21 @@ Keep the existing engineering-focused Honeycomb Structures identity, graphite/wh
 - Removed only that superseded override block. The effective desktop/tablet/mobile dimensions, theme colours, menu toggle behaviour, Escape handling, outside-click close behaviour, and bounded mobile-menu scrolling were left unchanged.
 - No navigation markup, labels, destinations, visual values, or interaction code were changed.
 - This is a source-level cascade cleanup. Browser/device visual regression testing has not been performed as part of this stage.
+
+
+## Logo and shared-header audit — 2026-12-26
+
+Reviewed the shared logo/header styling and the repeated header/footer markup across the Ukrainian and English page pairs.
+
+- The 18 HTML pages use the same shared `assets/site.css` and `assets/site.js`; the logo asset is consistently `assets/hcomb-logo.svg`, with relative paths adjusted for the page depth.
+- The header structure is intentionally repeated in static HTML. Navigation labels, active-page markers, language-switch destinations, and relative links differ by page and language. The footer brand mark also reuses the same SVG but has a distinct compact presentation. These are not safe candidates for blind markup replacement without introducing a build/template system.
+- Found two superseded responsive CSS blocks left behind by earlier visual refinements. Removed the older tablet declarations for header height, menu offset, brand font size, and logo dimensions; the later tablet rules remain authoritative. Also removed the earlier duplicate mobile header/menu/brand/logo declarations; the later mobile values remain authoritative. The unique mobile subtitle sizing and footer-logo sizing were retained.
+- Effective responsive values are unchanged: tablet header/menu offset 88px with 17px brand text and 48×54px logo; mobile header/menu offset 78px with 14px brand text and 40×46px logo; very narrow screens (≤380px) retain the 32×36px logo adjustment.
+- No logo artwork, header markup, navigation text or destinations, theme rules, or visual values were changed. The CSS source was reduced by 217 characters.
+- This was a source/cascade audit only. No browser visual regression or physical-device test was performed.
+
+### Next steps
+
+1. Continue with other isolated, demonstrably redundant shared-component declarations.
+2. Keep the UA/EN page pairs aligned while preserving language-specific labels and paths.
+3. Verify the live GitHub Pages deployment separately; a merged source change or successful static check does not itself prove publication.
