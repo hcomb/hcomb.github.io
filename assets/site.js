@@ -35,11 +35,25 @@
       button.setAttribute("aria-expanded", String(open));
     });
   });
+  const closeMenu = () => {
+    const nav = document.querySelector("[data-site-nav]");
+    const toggle = document.querySelector("[data-menu-toggle]");
+    nav?.classList.remove("open");
+    toggle?.setAttribute("aria-expanded", "false");
+  };
   document.querySelectorAll("[data-site-nav] a").forEach((link) => {
-    link.addEventListener("click", () => {
-      document.querySelector("[data-site-nav]")?.classList.remove("open");
-      document.querySelector("[data-menu-toggle]")?.setAttribute("aria-expanded", "false");
-    });
+    link.addEventListener("click", closeMenu);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeMenu();
+      document.querySelector("[data-menu-toggle]")?.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    const nav = document.querySelector("[data-site-nav]");
+    const toggle = document.querySelector("[data-menu-toggle]");
+    if (nav?.classList.contains("open") && !nav.contains(event.target) && !toggle?.contains(event.target)) closeMenu();
   });
 
   document.querySelectorAll("[data-year]").forEach((node) => {
