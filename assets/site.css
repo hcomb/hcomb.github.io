@@ -83,8 +83,7 @@ body{font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:
 .contact-line a:hover{color:#ff9a5b}
 .foot .brand{font-size:15px}
 .foot .brand-logo{width:38px;height:43px}
-@media(max-width:920px){
-}
+
 @media(max-width:600px){
  .brand small{font-size:8px}
  .btn{padding:13px 17px;font-size:11px}
