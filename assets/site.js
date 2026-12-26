@@ -1,4 +1,17 @@
 (()=>{
+  // Import map so OrbitControls can resolve "three"
+  if (!document.querySelector('script[type="importmap"]')) {
+    const map = document.createElement('script');
+    map.type = 'importmap';
+    map.textContent = JSON.stringify({
+      imports: {
+        three: 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js',
+        'three/addons/': 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/'
+      }
+    });
+    document.head.appendChild(map);
+  }
+
   const load=()=>{
     document.querySelectorAll('body.material-page .material h1').forEach(el=>{
       el.style.setProperty('color','#fff','important');
@@ -50,9 +63,9 @@
     const s = document.createElement("script");
     s.type = "module";
     const local = document.querySelector('script[src*="assets/site.js"]');
-    let src = "/assets/honeycomb-3d.js?v=20261226-32";
+    let src = "/assets/honeycomb-3d.js?v=20261226-33";
     if (local && local.src) {
-      src = local.src.replace(/site\.js[^/]*$/, "honeycomb-3d.js?v=20261226-32");
+      src = local.src.replace(/site\.js[^/]*$/, "honeycomb-3d.js?v=20261226-33");
     }
     s.src = src;
     document.body.appendChild(s);
