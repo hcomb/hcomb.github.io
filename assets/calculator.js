@@ -48,7 +48,7 @@
    const L=Number(s.length),H=Number(s.height),Q=Number(s.qty),C=Number(s.cell),vL=L>0,vH=H>=3&&H<=100,vQ=Number.isInteger(Q)&&Q>0;
    [["hc-length",vL],["hc-height",vH],["hc-qty",vQ]].forEach(x=>root.querySelector("#"+x[0])?.setAttribute("aria-invalid",String(!x[1])));
    if(!vL||!vH||!vQ){out.innerHTML=result(T.area,"—","м²")+result(T.volume,"—","м³");root.dataset.summary="";const n=root.querySelector("#hc-note");n.textContent=!vH?T.heightError:!vL?T.lengthError:T.qtyError;return;}
-   const N=Math.ceil(L/(.87*C)),actual=N*.87*C,diff=actual-L,area=.5*actual/1000*Q,volume=area*H/1000;
+   const N=Math.ceil(L/(.87*C)),actual=N*.87*C,diff=actual-L,area=.5*H/1000*Q,volume=area*actual/1000;
    html=result(T.sheetsCalc,fmt(N,0),"листів")+result(T.actualLength,fmt(actual,2),"мм")+result(T.difference,fmt(diff,2),"мм")+result(T.area,fmt(area,4),"м²")+result(T.volume,fmt(volume,5),"м³");
    summary=T.material+": "+T.al+"\n"+T.format+": "+T.panels+"\n"+T.alloy+": "+s.alloy+"\n"+T.cell+": "+s.cell+" мм\n"+T.foil+": "+s.foil+" мм\n"+T.perforation+": "+(s.perforation?T.yes:T.no)+"\n"+T.oxidation+": "+(s.oxidation?T.yes:T.no)+"\n"+T.height+": "+H+" мм\n"+T.length+": "+L+" мм\n"+T.sheetsCalc+": "+N+"\n"+T.actualLength+": "+fmt(actual,2)+" мм\n"+T.quantity+": "+Q+"\n"+T.area+": "+fmt(area,4)+" м²\n"+T.volume+": "+fmt(volume,5)+" м³";
   }else if(material==="al"){
