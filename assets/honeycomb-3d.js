@@ -12,6 +12,9 @@
   } catch (e) {
     console.warn("3D honeycomb: failed to load Three.js", e);
     mount.classList.add("is-fallback");
+    mount.textContent = document.documentElement.lang === "uk"
+      ? "3D-перегляд тимчасово недоступний."
+      : "3D preview is temporarily unavailable.";
     return;
   }
 
