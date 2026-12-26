@@ -60,3 +60,14 @@ The following remain open:
 ## Visual decisions protected
 
 Keep the existing Honeycomb Structures identity, graphite/white surfaces, orange engineering accent, technical illustrations, material-page composition, and interactive honeycomb model. Performance improvements must not replace the approved visual direction.
+
+## Follow-up fix — dark technical tables
+
+A contrast defect was found in the material-property tables: the material-page rule set a dark cell text color, which remained active when the dark theme changed the table surface to dark.
+
+Fixed on the stage 2 branch:
+- Dark-theme table body text is now light grey with darker row dividers.
+- Alternating rows use a consistent dark surface.
+- Hover rows use a subtle warm dark surface and white text.
+- Light-theme table styling is unchanged.
+- CSS cache version was bumped to `stage2-20261226-2` across all 18 HTML pages to ensure browsers request the corrected stylesheet.
