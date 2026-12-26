@@ -55,6 +55,9 @@
    const P=Number(s.packs),S=Number(s.sheets),vP=Number.isInteger(P)&&P>0,vS=Number.isInteger(S)&&S>0;
    root.querySelector("#hc-packs")?.setAttribute("aria-invalid",String(!vP));root.querySelector("#hc-sheets")?.setAttribute("aria-invalid",String(!vS));
    if(!vP||!vS){out.innerHTML=result(T.area,"—","м²")+result(T.volume,"—","м³");root.dataset.summary="";root.querySelector("#hc-note").textContent=!vS?T.sheetsError:T.qtyError;return;}
+   // PACKAGE RESULTS: area and volume are intentionally not calculated for now.
+   // To enable either calculation later, add its approved formula here and replace the corresponding placeholder below.
+   // Keep the result fields visible even while calculation is disabled.
    html=result(T.area,"—",T.notCalc)+result(T.volume,"—",T.notCalc);note=T.packageNote;
    summary=T.material+": "+T.al+"\n"+T.format+": "+T.packs+"\n"+T.alloy+": "+s.alloy+"\n"+T.cell+": "+s.cell+" мм\n"+T.foil+": "+s.foil+" мм\n"+T.perforation+": "+(s.perforation?T.yes:T.no)+"\n"+T.oxidation+": "+(s.oxidation?T.yes:T.no)+"\n"+T.packCount+": "+P+"\n"+T.sheets+": "+S+"\n"+T.packageSize+": 640 × 480 мм\n"+T.area+": "+T.notCalc+"\n"+T.volume+": "+T.notCalc+" — "+T.packageNote;
   }else{
