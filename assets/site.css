@@ -751,11 +751,11 @@ body.homepage .site-footer .foot-copy a{color:#fff}
 
 /* Product catalogue: continue the exact surface of .products-section. */
 :root[data-theme="light"] body:has(main > .products-section:last-child) .site-footer{
-  background:#f3f3f3;
+  background:#fff;
   color:#666;
 }
 :root[data-theme="dark"] body:has(main > .products-section:last-child) .site-footer{
-  background:#171717;
+  background:#111;
   color:#b8b8b8;
 }
 
