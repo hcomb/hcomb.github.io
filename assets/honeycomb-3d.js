@@ -22,7 +22,17 @@
   const camera = new THREE.PerspectiveCamera(38, width() / height(), 0.1, 200);
   camera.position.set(6.2, 5.4, 8.5);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  } catch (e) {
+    console.warn("3D honeycomb: WebGL is unavailable", e);
+    mount.classList.add("is-fallback");
+    mount.textContent = document.documentElement.lang === "uk"
+      ? "3D-перегляд недоступний у цьому браузері."
+      : "3D preview is unavailable in this browser.";
+    return;
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(width(), height(), false);
   renderer.setClearColor(0x000000, 0);
@@ -113,7 +123,7 @@
   group.rotation.y = -0.45;
 
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
+  controls.enableDamping = !reduceMotion;
   controls.dampingFactor = 0.08;
   controls.minDistance = 5;
   controls.maxDistance = 16;
@@ -150,7 +160,7 @@
     }
   }
   function startLoop() {
-    if (!raf && canRender()) raf = requestAnimationFrame(frame);
+    if (!reduceMotion && !raf && canRender()) raf = requestAnimationFrame(frame);
   }
   function frame(now) {
     raf = 0;
@@ -178,13 +188,16 @@
   }
   renderer.render(scene, camera);
   startLoop();
+  if (reduceMotion) {
+    controls.addEventListener("change", () => renderer.render(scene, camera));
+  }
 
   const onResize = () => {
     const w = width(), h = height();
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
-    if (!canRender()) renderer.render(scene, camera);
+    if (reduceMotion || !canRender()) renderer.render(scene, camera);
   };
   if ("ResizeObserver" in window) new ResizeObserver(onResize).observe(mount);
   else window.addEventListener("resize", onResize, { passive: true });
