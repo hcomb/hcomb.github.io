@@ -727,3 +727,27 @@ body.material-page .table-note{margin:14px 0 0;color:#666;font-size:12px}
 /* Dark material pages: keep the full main area continuous up to the footer. */
 :root[data-theme="dark"] body.material-page,
 :root[data-theme="dark"] body.material-page main{background-color:#171717;}
+
+
+/* Product pages: remove the light seam and blend the footer into the page background. */
+body.material-page .material{
+  padding-bottom:0;
+  border-bottom:0;
+}
+body.material-page .material::before{
+  background:linear-gradient(to bottom,#111 0%,#111 78%,#fff 100%);
+}
+:root[data-theme="light"] body.material-page .site-footer{
+  background:#fff;
+  color:#666;
+  border-top:1px solid #e5e5e5;
+}
+:root[data-theme="light"] body.material-page .site-footer .brand{color:#171717}
+:root[data-theme="light"] body.material-page .site-footer .brand small{color:#666}
+:root[data-theme="light"] body.material-page .site-footer .foot-copy{color:#666}
+:root[data-theme="light"] body.material-page .site-footer .foot-copy a{color:#171717}
+:root[data-theme="dark"] body.material-page .site-footer{
+  background:#171717;
+  color:#bdbdbd;
+  border-top:1px solid #3b3b3b;
+}
