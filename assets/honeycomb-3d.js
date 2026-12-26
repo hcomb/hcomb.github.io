@@ -12,6 +12,9 @@
   } catch (e) {
     console.warn("3D honeycomb: failed to load Three.js", e);
     mount.classList.add("is-fallback");
+    mount.textContent = document.documentElement.lang === "uk"
+      ? "3D-перегляд тимчасово недоступний."
+      : "3D preview is temporarily unavailable.";
     return;
   }
 
@@ -33,7 +36,8 @@
       : "3D preview is unavailable in this browser.";
     return;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  const isSmallScreen = window.matchMedia("(max-width: 600px)").matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.15 : 1.5));
   renderer.setSize(width(), height(), false);
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -166,7 +170,8 @@
     raf = 0;
     if (!canRender()) return;
     // Cap rendering at 30 fps: the model remains smooth while using less CPU/GPU.
-    if (now - lastFrame < 1000 / 30) {
+    const targetFps = window.matchMedia("(max-width: 600px)").matches ? 24 : 30;
+    if (now - lastFrame < 1000 / targetFps) {
       startLoop();
       return;
     }
@@ -194,6 +199,8 @@
 
   const onResize = () => {
     const w = width(), h = height();
+    const mobileDpr = window.matchMedia("(max-width: 600px)").matches ? 1.15 : 1.5;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileDpr));
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);

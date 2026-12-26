@@ -1033,3 +1033,52 @@ a.lang:hover{
 
 /* Accessible 3D fallback when WebGL is unavailable */
 .geometry-stage [data-honeycomb-3d].is-fallback{display:grid;place-items:center;padding:24px;color:#c8c8c8;text-align:center;font-size:13px;line-height:1.6}
+
+
+/* Stage 2 — responsive and runtime refinements */
+@media (max-width: 920px) {
+  .nav { top: 88px; max-height: calc(100vh - 88px); overflow-y: auto; overscroll-behavior: contain; }
+  .menu { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; }
+  .lang { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+}
+@media (max-width: 600px) {
+  .nav { top: 78px; max-height: calc(100vh - 78px); padding: 18px 20px 22px; gap: 16px; }
+  .nav a { display: flex; align-items: center; min-height: 42px; width: 100%; }
+  .theme-switch button { min-width: 28px; min-height: 34px; }
+  .table-wrap { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .table-wrap table { min-width: 700px; }
+  .material-photo img { height: auto; aspect-ratio: 1.1; object-fit: cover; }
+}
+@media (max-width: 380px) {
+  .wrap { width: calc(100% - 24px); }
+  .head { gap: 6px; }
+  .brand { gap: 7px; font-size: 12px; letter-spacing: .06em; }
+  .brand-logo { width: 32px; height: 36px; }
+  .brand small { font-size: 7px; letter-spacing: .2em; }
+  .right { gap: 5px; }
+  .theme-switch { gap: 0; padding: 2px; }
+  .theme-switch button { width: 26px; min-width: 26px; height: 34px; min-height: 34px; font-size: 14px; }
+  .lang { min-height: 34px; padding: 6px 8px; font-size: 10px; }
+  .menu { min-width: 34px; min-height: 36px; font-size: 22px; }
+}
+@media (hover: none) {
+  .btn:hover, .product-card:hover, .application-card:hover, .benefit:hover { transform: none; }
+}
+:where(a, button, [tabindex]):focus-visible { outline: 3px solid var(--accent-bright); outline-offset: 3px; }
+
+
+/* Dark theme: technical-property tables need light body text on the dark surface. */
+:root[data-theme="dark"] body.material-page .table-wrap tbody td {
+  color: #d6d6d6 !important;
+  border-bottom-color: #3b3b3b;
+}
+:root[data-theme="dark"] body.material-page .table-wrap tbody tr,
+:root[data-theme="dark"] body.material-page .table-wrap tbody tr:nth-child(even) {
+  background: #1d1d1d;
+}
+:root[data-theme="dark"] body.material-page .table-wrap tbody tr:hover {
+  background: #30251f;
+}
+:root[data-theme="dark"] body.material-page .table-wrap tbody tr:hover td {
+  color: #ffffff !important;
+}
