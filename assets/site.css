@@ -1082,3 +1082,29 @@ a.lang:hover{
 :root[data-theme="dark"] body.material-page .table-wrap tbody tr:hover td {
   color: #ffffff !important;
 }
+
+
+/* Mobile technical tables — keep the scroll container inside the grid track. */
+@media (max-width: 760px) {
+  body.material-page .material > .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.material-page .table-wrap {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    scrollbar-width: thin;
+  }
+
+  body.material-page .table-wrap table {
+    width: max-content;
+    min-width: 700px;
+  }
+}
