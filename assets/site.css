@@ -434,7 +434,7 @@ body{font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:
 
 
 /* Subtle full-page honeycomb grid for dark appearance only. */
-:root[data-theme="dark"] body::after{
+:root[data-theme="dark"] body.homepage::after{
   content:"";
   position:fixed;
   inset:0;
