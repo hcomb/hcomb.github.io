@@ -722,3 +722,8 @@ body.material-page .table-note{margin:14px 0 0;color:#666;font-size:12px}
 @media(prefers-reduced-motion:reduce){
   body.material-page .material-photo img{scroll-behavior:auto}
 }
+
+
+/* Dark material pages: keep the full main area continuous up to the footer. */
+:root[data-theme="dark"] body.material-page,
+:root[data-theme="dark"] body.material-page main{background-color:#171717;}
