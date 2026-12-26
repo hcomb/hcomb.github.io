@@ -10,8 +10,8 @@ This document describes the current repository state. It replaces the dated main
 
 - `index.html`, `pages/` — Ukrainian homepage and seven internal pages.
 - `en/index.html`, `en/pages/` — English equivalents.
-- `assets/site.css` — shared responsive styles, themes, navigation and page components (cache identifier `stage4-20261226-1`).
-- `assets/site.js` — theme preference, mobile navigation, reveal effects and lazy loading of the homepage 3D module (cache identifier `stage4-20261226-1`).
+- `assets/site.css` — shared responsive styles, themes, navigation and page components (cache identifier `stage5-20261226-1`).
+- `assets/site.js` — theme preference, mobile navigation, reveal effects and lazy loading of the homepage 3D module (cache identifier `stage5-20261226-1`).
 - `assets/honeycomb-3d.js` — interactive Three.js honeycomb model.
 - `assets/hcomb-logo.svg`, `favicon.svg` — brand assets.
 - `assets/cell-*.jpg` — material photographs.
