@@ -97,15 +97,6 @@
   }
 })();
 
-(() => {
-  document.querySelectorAll("body.material-page .material h1").forEach((el) => {
-    el.style.setProperty("color", "#fff", "important");
-    el.style.setProperty("opacity", "1", "important");
-  });
-  document.querySelectorAll("body.material-page .material-intro").forEach((el) => {
-    el.style.setProperty("color", "#c8c8c8", "important");
-  });
-})();
 
 (() => {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
