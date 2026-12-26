@@ -547,3 +547,18 @@ body{
     scroll-behavior:auto;
   }
 }
+
+
+/* Homepage hero: clearer engineering positioning and two focused actions. */
+.homepage .hero-grid{min-height:clamp(570px,calc(100svh - 88px),700px);}
+.homepage .hero-copy{max-width:660px;}
+.homepage .hero h1{max-width:660px;text-wrap:balance;}
+.homepage .hero p{max-width:560px;font-size:clamp(15px,1.25vw,17px);}
+.homepage .hero-actions{margin-top:30px;gap:12px;}
+.homepage .hero-actions .btn{min-height:48px;padding-inline:19px;}
+.homepage .hero-presentation{display:inline-flex;margin-top:19px;color:#bdbdbd;font-size:11px;font-weight:650;letter-spacing:.045em;transition:color .2s ease;}
+.homepage .hero-presentation:hover{color:#ff9a5b;}
+.homepage .hero-presentation:focus-visible{outline:2px solid var(--accent);outline-offset:5px;}
+@media(max-width:920px){.homepage .hero-grid{min-height:auto;padding-top:62px;padding-bottom:28px}.homepage .hero-copy{max-width:760px}.homepage .hero-visual{min-height:350px}}
+@media(max-width:600px){.homepage .hero-grid{padding-top:46px;padding-bottom:8px}.homepage .hero h1{font-size:clamp(36px,10.5vw,46px);line-height:1.04}.homepage .hero p{font-size:15px;line-height:1.7}.homepage .hero-actions{margin-top:24px;gap:10px}.homepage .hero-actions .btn{min-height:46px;padding:12px 14px;font-size:10px}.homepage .hero-presentation{margin-top:15px;font-size:10px}.homepage .hero-visual{min-height:250px}}
+@media(prefers-reduced-motion:reduce){.homepage .hero-presentation{transition:none}}
