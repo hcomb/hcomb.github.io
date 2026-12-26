@@ -76,7 +76,7 @@
   if ([...document.scripts].some((s) => (s.src || "").includes("honeycomb-3d"))) return;
   const s = document.createElement("script");
   s.type = "module";
-  s.src = "/assets/honeycomb-3d.js?v=20261226-51";
+  s.src = "/assets/honeycomb-3d.js?v=maintenance-20261226-1";
   document.body.appendChild(s);
 })();
 
