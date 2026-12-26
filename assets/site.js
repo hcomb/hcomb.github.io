@@ -129,7 +129,4 @@
     els.forEach((el) => io.observe(el));
   } else {
     els.forEach((el) => el.classList.add("is-visible"));
-  }
-  document.documentElement.classList.add("js-ready");
-  requestAnimationFrame(() => document.body.classList.add("is-loaded"));
-})();
+  }})();
