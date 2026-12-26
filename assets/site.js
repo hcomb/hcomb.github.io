@@ -26,28 +26,7 @@
   });
   applyTheme();
 
-  const buttons = document.querySelectorAll("[data-language-toggle]");
-  const saved = readSetting("hcomb-language");
-  const initial = root.lang === "en" ? "en" : "uk";
-
-  function setLanguage(language) {
-    root.lang = language;
-    document.querySelectorAll("[data-uk][data-en]").forEach((node) => {
-      node.textContent = node.dataset[language];
-    });
-    buttons.forEach((button) => {
-      button.textContent = language === "uk" ? "EN" : "UA";
-      button.setAttribute("aria-label", language === "uk" ? "Switch to English" : "\u041f\u0435\u0440\u0435\u043c\u043a\u043d\u0443\u0442\u0438 \u0443\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u043e\u044e");
-    });
-    writeSetting("hcomb-language", language);
-  }
-
-  buttons.forEach((button) => button.addEventListener("click", () => {
-    setLanguage(root.lang === "uk" ? "en" : "uk");
-  }));
-
-  if (saved === "en" || saved === "uk") setLanguage(saved);
-  else setLanguage(initial);
+  /* Language is handled by real links to /en/ pages — no in-place toggle */
 
   document.querySelectorAll("[data-menu-toggle]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -60,12 +39,10 @@
     link.addEventListener("click", () => document.querySelector("[data-site-nav]")?.classList.remove("is-open"));
   });
   document.querySelectorAll("[data-year]").forEach((node) => node.textContent = new Date().getFullYear());
-  setLanguage(root.lang === "en" ? "en" : (saved === "en" || saved === "uk" ? saved : initial));
 })();
 
 /* Runtime: replace 2D canvas with interactive Three.js honeycomb */
 (() => {
-  // Import map required so OrbitControls can resolve bare "three" specifier
   if (!document.querySelector('script[type="importmap"]')) {
     const map = document.createElement("script");
     map.type = "importmap";
@@ -93,7 +70,7 @@
   if ([...document.scripts].some((s) => (s.src || "").includes("honeycomb-3d"))) return;
   const s = document.createElement("script");
   s.type = "module";
-  s.src = "/assets/honeycomb-3d.js?v=20261226-41";
+  s.src = "/assets/honeycomb-3d.js?v=20261226-50";
   document.body.appendChild(s);
 })();
 
