@@ -140,3 +140,24 @@ Reviewed the shared logo/header styling and the repeated header/footer markup ac
 1. Run a browser-based visual check of the deployed homepage and one material-detail page in both themes and at mobile/desktop widths.
 2. Keep the UA/EN page pairs aligned while preserving language-specific labels and paths.
 3. In Google Search Console, complete ownership verification and submit `https://hcomb.github.io/sitemap.xml`.
+
+
+## Lighthouse and crawl audit — 2026-12-26
+
+OpenSEO audit: `527c1a6d-8f1b-44d4-89b3-60ff7e71847e`.
+
+- Crawl completed for 22 URLs (18 HTML pages and two downloadable PDF files, with duplicate homepage aliases also discovered).
+- Lighthouse completed 16 of 20 checks; the four failures were the two PDF files on desktop and mobile (`NOT_HTML`), not HTML-page failures.
+- Tested homepage performance scores ranged from 80–83 on mobile and 71–99 on desktop; sampled inner English pages scored 100 in performance. SEO scores were 100 on all completed HTML tests; best-practices scores were 100. Accessibility ranged from 93–100.
+- The Ukrainian homepage recorded LCP about 1.32 s on mobile and 0.48 s on desktop; the English homepage recorded LCP about 1.27 s on mobile and 0.41 s on desktop. CLS was 0 on completed HTML tests. The audit did not provide field INP.
+- Lighthouse identified unused/unminified bytes in the Three.js CDN module, main-thread work on the English homepage, render-blocking stylesheet delivery, cache-lifetime opportunities, and low contrast for orange text links on light backgrounds.
+- The crawler reported 10 thin-content warnings, one orphan warning for `/en/`, nine long-title warnings, 12 heading-order warnings and two canonicalized homepage aliases. Thin-content word counts are crawler estimates and should be reviewed page-by-page before adding copy; do not invent product specifications.
+
+### Safe source changes prepared after the audit
+
+- Normalize homepage navigation and language-switch links to canonical directory URLs (`/` and `/en/`) rather than `index.html` aliases across the 18 HTML pages.
+- Bump shared CSS/JS cache query identifiers to `stage6-20261226-1` across all HTML pages.
+- Use a darker text-only orange (`#B34E0B`) for link arrows and the active navigation item in the light theme; retain the existing accent colour and all dark-theme values.
+- Reuse one shared extruded-cell geometry and one shared edge geometry for the 37 visually identical 3D honeycomb cells; no mesh layout, material, lighting, camera or animation values are changed. Bump the 3D module cache identifier to `stage3-20261226-1`.
+
+These changes are source-level improvements. They still require CI/deployment confirmation, a fresh Lighthouse run and visual checks in both themes and representative viewport sizes before being described as verified in production.
