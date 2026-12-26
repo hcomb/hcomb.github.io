@@ -842,3 +842,20 @@ body:not(.homepage) .site-footer{
 :root:not([data-theme="dark"]) body:not(.homepage) .site-footer .foot-copy{color:#bdbdbd}
 :root[data-theme="light"] body:not(.homepage) .site-footer .foot-copy a,
 :root:not([data-theme="dark"]) body:not(.homepage) .site-footer .foot-copy a{color:#fff}
+
+
+/* Match each inner-page footer fade to the surface immediately above it. */
+:root:not([data-theme="dark"]) body:not(.homepage):not(.product-catalogue-page) .site-footer,
+:root[data-theme="light"] body:not(.homepage):not(.product-catalogue-page) .site-footer{
+  background:linear-gradient(to bottom,#fff 0,#111 160px,#111 100%);
+}
+:root[data-theme="dark"] body:not(.homepage):not(.product-catalogue-page) .site-footer{
+  background:linear-gradient(to bottom,#111 0,#080808 160px,#080808 100%);
+}
+:root:not([data-theme="dark"]) body.product-catalogue-page .site-footer,
+:root[data-theme="light"] body.product-catalogue-page .site-footer{
+  background:linear-gradient(to bottom,#f3f3f3 0,#111 160px,#111 100%)!important;
+}
+:root[data-theme="dark"] body.product-catalogue-page .site-footer{
+  background:linear-gradient(to bottom,#171717 0,#080808 160px,#080808 100%)!important;
+}
