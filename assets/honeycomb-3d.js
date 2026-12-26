@@ -1,13 +1,14 @@
-/*! Honeycomb Structures — interactive 3D core */
+/*! Honeycomb Structures — interactive 3D core (ES module) */
 (async () => {
   const mount = document.querySelector("[data-honeycomb-3d]");
   if (!mount) return;
+
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let THREE, OrbitControls;
   try {
-    THREE = await import("three");
-    ({ OrbitControls } = await import("three/addons/controls/OrbitControls.js"));
+    THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+    ({ OrbitControls } = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js"));
   } catch (e) {
     console.warn("3D honeycomb: failed to load Three.js", e);
     mount.classList.add("is-fallback");
@@ -27,7 +28,9 @@
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   mount.appendChild(renderer.domElement);
-  Object.assign(renderer.domElement.style, { display: "block", width: "100%", height: "100%", touchAction: "none" });
+  Object.assign(renderer.domElement.style, {
+    display: "block", width: "100%", height: "100%", touchAction: "none",
+  });
   renderer.domElement.setAttribute("aria-label", "Interactive 3D honeycomb model");
 
   scene.add(new THREE.AmbientLight(0xffffff, 0.55));
@@ -41,9 +44,16 @@
   rim.position.set(-2, 3, 6);
   scene.add(rim);
 
-  const cellMat = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, metalness: 0.85, roughness: 0.32, side: THREE.DoubleSide });
-  const edgeMat = new THREE.LineBasicMaterial({ color: 0xf07824, transparent: true, opacity: 0.85 });
-  const accentMat = new THREE.MeshStandardMaterial({ color: 0xf07824, metalness: 0.6, roughness: 0.25, emissive: 0xf07824, emissiveIntensity: 0.15 });
+  const cellMat = new THREE.MeshStandardMaterial({
+    color: 0x2a2a2a, metalness: 0.85, roughness: 0.32, side: THREE.DoubleSide,
+  });
+  const edgeMat = new THREE.LineBasicMaterial({
+    color: 0xf07824, transparent: true, opacity: 0.85,
+  });
+  const accentMat = new THREE.MeshStandardMaterial({
+    color: 0xf07824, metalness: 0.6, roughness: 0.25,
+    emissive: 0xf07824, emissiveIntensity: 0.15,
+  });
 
   const group = new THREE.Group();
   scene.add(group);
@@ -115,10 +125,13 @@
 
   const hint = document.createElement("div");
   hint.className = "hc3d-hint";
-  hint.innerHTML = '<span data-uk="Перетягніть, щоб обертати" data-en="Drag to rotate">Перетягніть, щоб обертати</span>';
+  hint.innerHTML = '<span data-uk="\u041f\u0435\u0440\u0435\u0442\u0440\u044f\u0433\u043d\u0456\u0442\u044c, \u0449\u043e\u0431 \u043e\u0431\u0435\u0440\u0442\u0430\u0442\u0438" data-en="Drag to rotate">\u041f\u0435\u0440\u0435\u0442\u0440\u044f\u0433\u043d\u0456\u0442\u044c, \u0449\u043e\u0431 \u043e\u0431\u0435\u0440\u0442\u0430\u0442\u0438</span>';
   mount.appendChild(hint);
   let hintTimer = setTimeout(() => hint.classList.add("is-hidden"), 4500);
-  renderer.domElement.addEventListener("pointerdown", () => { hint.classList.add("is-hidden"); clearTimeout(hintTimer); }, { once: true });
+  renderer.domElement.addEventListener("pointerdown", () => {
+    hint.classList.add("is-hidden");
+    clearTimeout(hintTimer);
+  }, { once: true });
 
   let idleTimer;
   controls.addEventListener("start", () => {
@@ -131,7 +144,8 @@
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - t0) / 1000);
-    t0 = now; t += dt;
+    t0 = now;
+    t += dt;
     if (!reduceMotion) {
       cells.forEach((c) => {
         const bob = Math.sin(t * 1.1 + c.phase * 8) * 0.04;
