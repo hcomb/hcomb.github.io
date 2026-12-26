@@ -431,3 +431,16 @@ body{font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:
     background:linear-gradient(to bottom,#111 0%,#111 calc(100% - 118px),#171717 100%);
   }
 }
+
+
+/* Subtle full-page honeycomb grid for dark appearance only. */
+:root[data-theme="dark"] body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:20;
+  pointer-events:none;
+  opacity:.24;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='108' height='84' viewBox='0 0 108 84'%3E%3Cg fill='none' stroke='%23474747' stroke-width='.75'%3E%3Cpath d='M9 0H45L63 21L45 42H9L-9 21Z M63 42H99L117 63L99 84H63L45 63Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:108px 84px;
+}
