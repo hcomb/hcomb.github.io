@@ -48,8 +48,12 @@
   else stage.insertBefore(mount, stage.firstChild);
   if (![...document.scripts].some((s) => (s.src || "").includes("honeycomb-3d"))) {
     const s = document.createElement("script");
-    const base = (document.querySelector('script[src*="site.js"]') || {}).src || "assets/site.js";
-    s.src = base.replace(/site\.js[^/]*$/, "honeycomb-3d.js?v=20261226-30");
+    const local = document.querySelector('script[src*="assets/site.js"]');
+    let src = "/assets/honeycomb-3d.js?v=20261226-31";
+    if (local && local.src) {
+      src = local.src.replace(/site\.js[^/]*$/, "honeycomb-3d.js?v=20261226-31");
+    }
+    s.src = src;
     document.body.appendChild(s);
   }
 })();
