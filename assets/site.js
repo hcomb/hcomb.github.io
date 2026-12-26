@@ -65,6 +65,19 @@
 
 /* Runtime: replace 2D canvas with interactive Three.js honeycomb */
 (() => {
+  // Import map required so OrbitControls can resolve bare "three" specifier
+  if (!document.querySelector('script[type="importmap"]')) {
+    const map = document.createElement("script");
+    map.type = "importmap";
+    map.textContent = JSON.stringify({
+      imports: {
+        three: "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    });
+    document.head.appendChild(map);
+  }
+
   const stage = document.querySelector(".geometry-stage");
   if (!stage) return;
   let mount = stage.querySelector("[data-honeycomb-3d]");
@@ -80,7 +93,7 @@
   if ([...document.scripts].some((s) => (s.src || "").includes("honeycomb-3d"))) return;
   const s = document.createElement("script");
   s.type = "module";
-  s.src = "/assets/honeycomb-3d.js?v=20261226-40";
+  s.src = "/assets/honeycomb-3d.js?v=20261226-41";
   document.body.appendChild(s);
 })();
 
