@@ -129,7 +129,7 @@ Reviewed the shared logo/header styling and the repeated header/footer markup ac
 - The header structure is intentionally repeated in static HTML. Navigation labels, active-page markers, language-switch destinations, and relative links differ by page and language. The footer brand mark also reuses the same SVG but has a distinct compact presentation. These are not safe candidates for blind markup replacement without introducing a build/template system.
 - Found two superseded responsive CSS blocks left behind by earlier visual refinements. Removed the older tablet declarations for header height, menu offset, brand font size, and logo dimensions; the later tablet rules remain authoritative. Also removed the earlier duplicate mobile header/menu/brand/logo declarations; the later mobile values remain authoritative. The unique mobile subtitle sizing and footer-logo sizing were retained.
 - Effective responsive values are unchanged: tablet header/menu offset 88px with 17px brand text and 48×54px logo; mobile header/menu offset 78px with 14px brand text and 40×46px logo; very narrow screens (≤380px) retain the 32×36px logo adjustment.
-- No logo artwork, header markup, navigation text or destinations, theme rules, or visual values were changed. The CSS source was reduced by 217 characters.
+- No logo artwork, header markup, navigation text or destinations, theme rules, or visual values were changed. The now-empty tablet media wrapper was also removed. The CSS source was reduced by 243 characters.
 - This was a source/cascade audit only. No browser visual regression or physical-device test was performed.
 
 ### Next steps
