@@ -1002,20 +1002,7 @@ a.lang:hover{
   color:var(--accent);
 }
 
-/* Mobile menu — ensure open state works with current header height */
-@media (max-width: 920px) {
-  .nav {
-    top: 94px;
-  }
-  .nav.open{
-    display: flex !important;
-  }
-}
-@media (max-width: 600px) {
-  .nav {
-    top: 78px;
-  }
-}
+/* Mobile navigation sizing is defined once in the final responsive rules below. */
 
 
 /* Accessible 3D fallback when WebGL is unavailable */

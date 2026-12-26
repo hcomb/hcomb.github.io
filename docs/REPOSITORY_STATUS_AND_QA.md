@@ -111,3 +111,11 @@ Do not report these measurements or device checks as passed until they have actu
 ## Visual direction to preserve
 
 Keep the existing engineering-focused Honeycomb Structures identity, graphite/white surfaces, orange accent, technical illustrations, material-page composition and interactive honeycomb model. Maintenance work should improve reliability and usability without redesigning the approved visual direction.
+
+## Header and navigation cascade audit — 2026-12-26
+
+- Reviewed the shared header/navigation rules in `assets/site.css` together with the mobile-menu behaviour in `assets/site.js` and the homepage markup.
+- Found an obsolete mobile-menu override block that set the tablet menu offset to 94px and repeated the open-state declaration. Later responsive rules already set the effective tablet offset to 88px and the small-screen offset to 78px; the base responsive rule already defines the open state.
+- Removed only that superseded override block. The effective desktop/tablet/mobile dimensions, theme colours, menu toggle behaviour, Escape handling, outside-click close behaviour, and bounded mobile-menu scrolling were left unchanged.
+- No navigation markup, labels, destinations, visual values, or interaction code were changed.
+- This is a source-level cascade cleanup. Browser/device visual regression testing has not been performed as part of this stage.
