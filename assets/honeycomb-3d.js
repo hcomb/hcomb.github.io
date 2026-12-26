@@ -98,18 +98,20 @@
 
   const cells = [];
   const sqrt3 = Math.sqrt(3);
+  // Every honeycomb cell has the same shape: build shared geometry once
+  // instead of rebuilding identical vertex buffers for each of the 37 cells.
+  const cellGeometry = new THREE.ExtrudeGeometry(shape, extrude);
+  cellGeometry.rotateX(-Math.PI / 2);
+  cellGeometry.translate(0, depth / 2, 0);
+  const cellEdges = new THREE.EdgesGeometry(cellGeometry, 25);
   positions.forEach(({ q, r }) => {
     const x = R * sqrt3 * (q + r / 2);
     const z = R * 1.5 * r;
     const isCenter = q === 0 && r === 0;
-    const geo = new THREE.ExtrudeGeometry(shape, extrude);
-    geo.rotateX(-Math.PI / 2);
-    geo.translate(0, depth / 2, 0);
-    const mesh = new THREE.Mesh(geo, isCenter ? accentMat : cellMat);
+    const mesh = new THREE.Mesh(cellGeometry, isCenter ? accentMat : cellMat);
     mesh.position.set(x, 0, z);
     group.add(mesh);
-    const edges = new THREE.EdgesGeometry(geo, 25);
-    const line = new THREE.LineSegments(edges, edgeMat);
+    const line = new THREE.LineSegments(cellEdges, edgeMat);
     line.position.copy(mesh.position);
     group.add(line);
     cells.push({ mesh, line, phase: Math.hypot(q, r) * 0.15 + Math.random() * 0.05 });
