@@ -34,3 +34,22 @@
   s.onerror=load;
   document.head.appendChild(s);
 })();
+
+/* Runtime upgrade: 2D canvas -> interactive 3D mount */
+(() => {
+  const stage = document.querySelector(".geometry-stage");
+  if (!stage || stage.querySelector("[data-honeycomb-3d]")) return;
+  const old = stage.querySelector("[data-honeycomb-canvas], canvas.geometry-canvas");
+  const mount = document.createElement("div");
+  mount.setAttribute("data-honeycomb-3d", "");
+  mount.setAttribute("role", "img");
+  mount.setAttribute("aria-label", "Interactive 3D honeycomb model");
+  if (old) old.replaceWith(mount);
+  else stage.insertBefore(mount, stage.firstChild);
+  if (![...document.scripts].some((s) => (s.src || "").includes("honeycomb-3d"))) {
+    const s = document.createElement("script");
+    const base = (document.querySelector('script[src*="site.js"]') || {}).src || "assets/site.js";
+    s.src = base.replace(/site\.js[^/]*$/, "honeycomb-3d.js?v=20261226-30");
+    document.body.appendChild(s);
+  }
+})();
