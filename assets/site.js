@@ -26,19 +26,25 @@
   });
   applyTheme();
 
-  /* Language is handled by real links to /en/ pages — no in-place toggle */
-
+  /* Mobile menu — base CSS uses .nav.open */
   document.querySelectorAll("[data-menu-toggle]").forEach((button) => {
     button.addEventListener("click", () => {
       const nav = document.querySelector("[data-site-nav]");
-      const open = nav?.classList.toggle("is-open");
-      button.setAttribute("aria-expanded", String(!!open));
+      if (!nav) return;
+      const open = nav.classList.toggle("open");
+      button.setAttribute("aria-expanded", String(open));
     });
   });
   document.querySelectorAll("[data-site-nav] a").forEach((link) => {
-    link.addEventListener("click", () => document.querySelector("[data-site-nav]")?.classList.remove("is-open"));
+    link.addEventListener("click", () => {
+      document.querySelector("[data-site-nav]")?.classList.remove("open");
+      document.querySelector("[data-menu-toggle]")?.setAttribute("aria-expanded", "false");
+    });
   });
-  document.querySelectorAll("[data-year]").forEach((node) => node.textContent = new Date().getFullYear());
+
+  document.querySelectorAll("[data-year]").forEach((node) => {
+    node.textContent = new Date().getFullYear();
+  });
 })();
 
 /* Runtime: replace 2D canvas with interactive Three.js honeycomb */
@@ -70,9 +76,52 @@
   if ([...document.scripts].some((s) => (s.src || "").includes("honeycomb-3d"))) return;
   const s = document.createElement("script");
   s.type = "module";
-  s.src = "/assets/honeycomb-3d.js?v=20261226-50";
+  s.src = "/assets/honeycomb-3d.js?v=20261226-51";
   document.body.appendChild(s);
 })();
 
-(()=>{document.querySelectorAll('body.material-page .material h1').forEach(el=>{el.style.setProperty('color','#fff','important');el.style.setProperty('opacity','1','important')});document.querySelectorAll('body.material-page .material-intro').forEach(el=>{el.style.setProperty('color','#c8c8c8','important')});})();
-(()=>{const r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const h=document.querySelector('.site-header');if(h){const s=()=>h.classList.toggle('is-scrolled',window.scrollY>12);s();window.addEventListener('scroll',s,{passive:true})}const mark=()=>{document.querySelectorAll('.section-head,.product-card,.application-card,.info-card,.metric,.benefit,.contact-card,.table-wrap,.applications').forEach(el=>{if(!el.hasAttribute('data-reveal'))el.setAttribute('data-reveal','')});document.querySelectorAll('.product-grid,.application-grid,.benefits,.metric-grid').forEach(g=>{g.setAttribute('data-reveal-stagger','');g.querySelectorAll('[data-reveal]').forEach(c=>c.removeAttribute('data-reveal'))})};mark();const els=document.querySelectorAll('[data-reveal],[data-reveal-stagger]');if(!r&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});els.forEach(el=>io.observe(el))}else els.forEach(el=>el.classList.add('is-visible'));document.documentElement.classList.add('js-ready');requestAnimationFrame(()=>document.body.classList.add('is-loaded'))})();
+(() => {
+  document.querySelectorAll("body.material-page .material h1").forEach((el) => {
+    el.style.setProperty("color", "#fff", "important");
+    el.style.setProperty("opacity", "1", "important");
+  });
+  document.querySelectorAll("body.material-page .material-intro").forEach((el) => {
+    el.style.setProperty("color", "#c8c8c8", "important");
+  });
+})();
+
+(() => {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const header = document.querySelector(".site-header");
+  if (header) {
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+  const mark = () => {
+    document.querySelectorAll(".section-head,.product-card,.application-card,.info-card,.metric,.benefit,.contact-card,.table-wrap,.applications").forEach((el) => {
+      if (!el.hasAttribute("data-reveal")) el.setAttribute("data-reveal", "");
+    });
+    document.querySelectorAll(".product-grid,.application-grid,.benefits,.metric-grid").forEach((g) => {
+      g.setAttribute("data-reveal-stagger", "");
+      g.querySelectorAll("[data-reveal]").forEach((c) => c.removeAttribute("data-reveal"));
+    });
+  };
+  mark();
+  const els = document.querySelectorAll("[data-reveal],[data-reveal-stagger]");
+  if (!reduced && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-visible");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    els.forEach((el) => io.observe(el));
+  } else {
+    els.forEach((el) => el.classList.add("is-visible"));
+  }
+  document.documentElement.classList.add("js-ready");
+  requestAnimationFrame(() => document.body.classList.add("is-loaded"));
+})();

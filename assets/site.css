@@ -72,7 +72,7 @@ body.material-page .table-wrap td:first-child{white-space:nowrap;font-weight:600
 
 /* ===== Fixes 2026-12-26 ===== */
 
-/* Footer: always high contrast (dark background + light text) */
+/* Footer: always high contrast */
 .site-footer{
   background:#111!important;
   color:#c8c8c8!important;
@@ -96,7 +96,7 @@ body.material-page .table-wrap td:first-child{white-space:nowrap;font-weight:600
   color:#ff9a5b!important;
 }
 
-/* Presentation download — proper button style */
+/* Presentation download — button style */
 .hero-presentation{
   display:inline-flex;
   align-items:center;
@@ -120,7 +120,7 @@ body.material-page .table-wrap td:first-child{white-space:nowrap;font-weight:600
   transform:translateY(-2px);
 }
 
-/* Language switcher — clear link appearance */
+/* Language switcher */
 a.lang{
   display:inline-flex;
   align-items:center;
@@ -150,4 +150,20 @@ a.lang:hover{
 :root[data-theme="dark"] a.lang:hover{
   border-color:var(--accent);
   color:var(--accent);
+}
+
+/* Mobile menu — ensure open state works with current header height */
+@media (max-width: 920px) {
+  .nav {
+    top: 94px;
+  }
+  .nav.open,
+  .nav.is-open {
+    display: flex !important;
+  }
+}
+@media (max-width: 600px) {
+  .nav {
+    top: 78px;
+  }
 }
